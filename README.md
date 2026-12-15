@@ -186,9 +186,9 @@ carries it. Facts were read in **August 2026** and brought up to date in **Decem
 should move with it.
 
 Live-project links point at each repository's own GitHub Pages deployment,
-taken from that repository's Pages configuration. SpellBomb is the exception:
-it needs a running Node server, so it is hosted on Render at
-<https://spell-bob.onrender.com/>, from its public repository.
+taken from that repository's Pages configuration. SpellBomb needs a running
+Node server on Render, so the site links its Pages doorway,
+<https://cvree.github.io/spellbomb/>, which wakes that server and forwards to it.
 
 ## THE PROJECTION — the identity hero
 
