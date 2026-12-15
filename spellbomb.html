@@ -199,29 +199,31 @@
     <p class="case-hero__top" data-rise>
       <span data-vt="accent-spellbomb" class="chip chip--live"><span class="led" aria-hidden="true"></span>Live</span>
       <span class="chip">Live multiplayer</span>
-      <span class="chip">v9.3.0</span>
-      <span class="chip">Private repository</span>
+      <span class="chip">v14.1.0</span>
+      <span class="chip">Node · Socket.IO</span>
     </p>
 
     <h1 class="h1" id="page-h" data-vt="title-spellbomb" data-rise style="--d:60ms">SpellBomb</h1>
     <p class="case-hero__sub" data-rise style="--d:110ms">The bomb is on you. Spell it, or it goes off.</p>
 
     <p class="case-hero__lede" data-rise style="--d:160ms">
-      One person hosts; everyone else joins from their own phone with a link or a
-      four-letter code. A Node server owns the fuse, the hearts, the word and every
-      outcome — browsers only send intent. Two modes share those rooms, that
-      economy and that leaderboard, and the whole thing runs as a Discord Activity
-      without becoming a second game.
+      A party spelling game for a room full of phones. One person hosts,
+      everyone joins with a four-letter code, and the bomb gets passed until
+      somebody misspells. It also runs inside Discord, and a streamer can give
+      their Twitch chat a seat at the table.
     </p>
 
     <div class="btn-row case-hero__actions" data-rise style="--d:210ms">
-      <a class="btn btn--primary" href="https://spell-bob.onrender.com/" target="_blank" rel="noopener">
+      <a class="btn btn--primary" href="https://cvree.github.io/spellbomb/" target="_blank" rel="noopener">
         Play it live <span class="arrow" aria-hidden="true">&rarr;</span><span class="vh"> (opens in a new tab)</span>
+      </a>
+      <a class="btn" href="https://github.com/cvree/spellbomb" rel="noopener">
+        Source on GitHub <span class="arrow" aria-hidden="true">&rarr;</span>
       </a>
     </div>
     <p class="quiet small mt-3" data-rise style="max-width:36em">
-      Hosted on Render&rsquo;s free tier, so the first visit after a quiet spell can
-      take a little under a minute while the server wakes up.
+      The first visit after a quiet spell can take up to a minute while the
+      server wakes up.
     </p>
   </div>
 </section>
@@ -254,11 +256,9 @@
                sizes="(max-width: 1360px) 92vw, 1200px"
            width="2400" height="1500" loading="eager" fetchpriority="high" decoding="async"
            alt="A live six-player SpellBomb round. The lit bomb hangs in the centre of the arena with a dashed arrow pointing at the player named sam, who has two hearts left; kit, maya, dev, ollie and juno are ringed around the arena with one heart each. Below, an eleven-letter word tray shows I, N, A, L, I, E, N filled and four slots empty, with the answer box reading inalien and a green GO button beside it." />
-        <a class="shotlive" href="https://spell-bob.onrender.com/" target="_blank" rel="noopener"><span class="vh">Open the live SpellBomb in a new tab</span><span class="openpill" aria-hidden="true">Open live <span class="openpill__a">&#8599;</span></span></a>
+        <a class="shotlive" href="https://cvree.github.io/spellbomb/" target="_blank" rel="noopener"><span class="vh">Open the live SpellBomb in a new tab</span><span class="openpill" aria-hidden="true">Open live <span class="openpill__a">&#8599;</span></span></a>
       <figcaption class="shotframe__cap">
-        A real six-player match against a running <code>server.js</code>: six
-        browser contexts in one room over Socket.IO. The bomb has just passed to
-        <b>sam</b>; the fuse bar is the server&rsquo;s clock, not the browser&rsquo;s.
+        A real six-player match. The bomb has just passed to <b>sam</b>.
       </figcaption>
     </figure>
   </div>
@@ -273,20 +273,18 @@
         <div class="chapter__label"><span class="n">01</span><h2>What it is</h2></div>
         <div class="chapter__body prose">
           <p>
-            A real-time party spelling game for a room full of people on their own
-            devices. The host opens a room, everybody joins with a four-letter code,
-            and one server keeps every bomb, heart and timer in step.
+            A real-time spelling game for a group of friends on their own devices. Press <b>Play now</b> to start against bots, or open a room and share the code.
           </p>
-          <p>Two modes, one set of rooms and players:</p>
           <ul class="bullets">
-            <li><b>Spell Bomb</b> — a word, a fuse, and a bomb that gets passed. Play it as <i>Passed Bomb</i>, one player at a time, or <i>Everyone Spells</i>, where the whole room answers the same word in secret and it is revealed at once.</li>
-            <li><b>Word Rush</b> — sixty seconds, one seven-letter honeycomb, everybody at once. Three rounds, cumulative scores, and a word wall at the end showing what the room found and what it walked past.</li>
+            <li><b>Spell Bomb.</b> Spell the word before the fuse burns out, then pass the bomb.</li>
+            <li><b>Word Rush.</b> Sixty seconds, seven letters, everybody racing at once.</li>
+            <li><b>Twitch Chat seat.</b> On chat&rsquo;s turn, the most popular spelling in chat is the answer.</li>
           </ul>
           <dl class="facts" data-motion="impact">
             <div><dt>Runtime</dt><dd>Node 18+, Express, Socket.IO</dd></div>
             <div><dt>Persistence</dt><dd>Postgres, with a JSON-file fallback</dd></div>
             <div><dt>Rush puzzles</dt><dd>260 pre-built honeycombs</dd></div>
-            <div><dt>Version</dt><dd>9.3.0</dd></div>
+            <div><dt>Version</dt><dd>14.1.0</dd></div>
           </dl>
         </div>
       </article>
@@ -296,48 +294,20 @@
         <div class="chapter__label"><span class="n">02</span><h2>Why I built it</h2></div>
         <div class="chapter__body prose">
           <p>
-            Running a campus esports club means running <em>events</em>, and the games
-            that fill a room are never the competitive ones. They are the games where
-            the person who has never played wins the first round. I wanted one that
-            ran on whatever device was already in somebody&rsquo;s pocket — no
-            install, no account, no explanation — and still had a moment worth
-            shouting about.
-          </p>
-          <p>
-            The other half was technical. A turn-based game with a timer is the
-            smallest honest real-time system: shared state, hostile latency,
-            reconnects, and everyone seeing the same thing at the same instant. I
-            wanted to build one rather than read about one.
+            I run a campus esports club, and the games that fill a room are the ones a first-timer can win. I wanted one that works on any phone with no install and no account, and still has a moment worth shouting about.
           </p>
         </div>
       </article>
 
       <!-- 3 -->
       <article class="chapter" data-rise>
-        <div class="chapter__label"><span class="n">03</span><h2>The most interesting interaction</h2></div>
+        <div class="chapter__label"><span class="n">03</span><h2>The best part</h2></div>
         <div class="chapter__body prose">
           <p>
-            <strong>The pass.</strong> When the bomb lands on you, three things
-            happen in a specific order and each one is a decision.
+            <strong>The pass.</strong> When the bomb lands on you, you always get at least three seconds before it can go off. It moves one seat clockwise, so you can see it coming.
           </p>
           <p>
-            First, the server guarantees <b>three seconds</b> before it can explode —
-            <code>MIN_TURN_MS</code>. Nothing ruined an early match faster than
-            catching the bomb and having it go off in your hands, so the grace period
-            is a rule rather than a hope.
-          </p>
-          <p>
-            Second, the gap between turns has two lengths. A pass is a <em>beat</em>:
-            700&nbsp;ms, short enough that the next word starts before the table
-            notices the seam. A boom is a <em>moment</em>: 2,600&nbsp;ms, long enough
-            to read the correct spelling beside what you typed. An integration test
-            pins both so neither drifts.
-          </p>
-          <p>
-            Third, the bomb moves <b>one seat clockwise</b>, never at random. Seats
-            are the order the arena draws them in, so the path on screen is the path
-            the server walked; eliminated and disconnected seats are skipped. Only
-            the first holder is random. After that you can see it coming.
+            After a miss, the room pauses just long enough to show the right spelling next to what you typed. After a good pass, the next word starts right away.
           </p>
         </div>
       </article>
@@ -347,7 +317,7 @@
         <div class="chapter__label"><span class="n">&mdash;</span><h2>Waiting for the bomb</h2></div>
         <div class="chapter__body">
           <figure class="shot shotframe shotframe--wide" tabindex="0" aria-label="Screenshot — scroll sideways to see the full width">
-            <a class="shotlink" href="https://spell-bob.onrender.com/" target="_blank" rel="noopener"><img src="assets/projects/spellbomb/spellbomb-fuse-1280.webp"
+            <a class="shotlink" href="https://cvree.github.io/spellbomb/" target="_blank" rel="noopener"><img src="assets/projects/spellbomb/spellbomb-fuse-1280.webp"
                srcset="assets/projects/spellbomb/spellbomb-fuse-720.webp 720w,
                assets/projects/spellbomb/spellbomb-fuse-1280.webp 1280w,
                assets/projects/spellbomb/spellbomb-fuse.webp 1600w"
@@ -355,158 +325,66 @@
                  width="1600" height="1000" loading="lazy" decoding="async"
                  alt="The same arena from another player's seat. The bomb is held by ollie, the fuse bar beneath it has burned down to red, a taunt reading WHY ARE YOU STILL HOLDING IT sits above it, and this player's own answer box is greyed out and reads wait for your turn." /><span class="vh"> Opens the live SpellBomb in a new tab.</span><span class="openpill" aria-hidden="true">Open live <span class="openpill__a">&#8599;</span></span></a>
             <figcaption class="shotframe__cap">
-              The same room, one seat over. The answer box is disabled and says so in
-              words; the fuse has burned to red; the taunt is the room&rsquo;s, not
-              the game&rsquo;s. Waiting is a designed state, not a gap.
-            </figcaption>
+        The same room, one seat over, waiting for the bomb.
+      </figcaption>
           </figure>
         </div>
       </article>
 
-      <!-- 4 -->
-      <article class="chapter" data-rise>
-        <div class="chapter__label"><span class="n">04</span><h2>The problem being solved</h2></div>
-        <div class="chapter__body prose">
-          <p>
-            Six people, six devices, six networks, one shared object that must be in
-            exactly one place at any instant. The failure is disagreement: two
-            players both holding the bomb, or a timer that ran differently on a slow
-            phone.
-          </p>
-          <p>
-            So <code>server.js</code> is authoritative and the clients are not
-            clever. Rounds, hearts, the fuse, word selection, grading, placements,
-            gold, ladder points and every reward are decided server-side. A client
-            sends intent and renders what comes back. It cannot claim an outcome.
-          </p>
-          <p>
-            <strong>One hole in it, which the README states plainly.</strong>
-            Pronunciation happens in each browser through
-            <code>speechSynthesis</code>, which takes text — so a device that speaks
-            the word has the word. In Passed Bomb that costs nothing: non-holders get
-            a different word on their turn. In Everyone Spells, where everyone is
-            graded on that exact string, it is exploitable. The all-time ladder is
-            therefore fed by Passed Bomb placement only, gated behind a minimum match
-            duration and turn count so a scripted loop cannot farm it. The proper fix
-            is server-side dictation shipped as audio. It is not done, and the
-            documentation says so.
-          </p>
-        </div>
-      </article>
 
       <!-- 5 -->
       <article class="chapter" data-rise>
-        <div class="chapter__label"><span class="n">05</span><h2>Current capabilities</h2></div>
+        <div class="chapter__label"><span class="n">04</span><h2>What it does</h2></div>
         <div class="chapter__body prose">
           <ul class="bullets">
-            <li><b>Two modes over one world.</b> Passed Bomb, Everyone Spells and Word Rush share rooms, players, reconnects, spectators, cosmetics, chests and the leaderboard. There is no second economy.</li>
-            <li><b>Word Rush, in full.</b> Seven letters with a required centre, a four-letter minimum, a flat +150 pangram, and a HEAT multiplier to ×3 that decays on the clock but never on a wrong guess — missing costs nothing but time.</li>
-            <li><b>260 generated honeycombs</b> from SCOWL word lists unioned with the game&rsquo;s own bank, each carrying its complete answer list and clearing a stated quality bar. The generator is deterministic: same inputs, same book.</li>
-            <li><b>A live typing readout.</b> Every room update carries words-per-minute and accuracy per player, from the counters the achievements already keep. Both stay <code>null</code> until there is evidence for a number, and the client draws a dash rather than inventing a zero.</li>
-            <li><b>Discord Activity.</b> Start it in a voice channel and everybody lands in one lobby with no name to type. Same client, same protocol, same rooms — the lobby still has a four-letter code, so a friend who is not on Discord can join from the website.</li>
-            <li><b>Progression that cannot be forged.</b> Chest tables, drop odds, prices, pity thresholds and anti-farm guards live in one file, and the odds table the shop renders is the object the server rolls against. Prize cosmetics are earned only.</li>
-            <li><b>Persistence that degrades honestly.</b> With a database URL set, profiles live in Postgres; without one, they fall back to a JSON file; with a broken one, the server logs a warning and falls back rather than crashing.</li>
-            <li><b>No cookies at all.</b> Not one, and a test checks. The privacy and terms pages carry no stylesheet, script or font, so they render on a dead connection.</li>
+            <li><b>Three ways to play</b> in the same rooms, with shared profiles, chests, cosmetics and a leaderboard.</li>
+            <li><b>260 Word Rush puzzles</b>, each with its full answer list.</li>
+            <li><b>Live typing speed and accuracy</b> for every player.</li>
+            <li><b>Discord Activity:</b> start it in a voice channel and everyone lands in one lobby.</li>
+            <li><b>Reconnects and spectators</b>, so a dropped phone does not end the round.</li>
+            <li><b>No cookies</b>, a published privacy page, and a button that deletes your data.</li>
           </ul>
         </div>
       </article>
 
-      <!-- 6 -->
-      <article class="chapter" data-rise>
-        <div class="chapter__label"><span class="n">06</span><h2>Design &amp; technical decisions</h2></div>
-        <div class="chapter__body prose">
-          <p>
-            <strong>The rules engine cannot reach a socket.</strong> Word Rush&rsquo;s
-            scoring, heat, announcer, awards and word wall live in a pure module
-            with no network access at all. That is why &ldquo;who won&rdquo; is a
-            unit test rather than an argument.
-          </p>
-          <p>
-            <strong>Discord support is plumbing, not a fork.</strong> Discord proxies
-            an Activity through a <code>/.proxy</code> path prefix. Rather than teach
-            every route about it, the server strips the prefix off each request
-            first — by wrapping the HTTP server&rsquo;s <code>emit</code>, not with
-            middleware, because Socket.IO matches its own path on the raw request
-            including the WebSocket upgrade, which never reaches Express. No route,
-            cache rule or test has to know Discord exists.
-          </p>
-          <p>
-            <strong>A public identifier is not a credential.</strong> A Discord user
-            ID is public, so a Discord-backed profile only goes to a socket holding an
-            identity token this server signed. Guessing a snowflake gets you nothing.
-          </p>
-          <p>
-            <strong>A client backup restores cosmetics and nothing else.</strong> The
-            browser keeps a snapshot so a player survives a server wipe, but gold,
-            ladder points, wins and lifetime stats never come from it — an unsigned
-            client blob is indistinguishable from a forged one.
-          </p>
-          <p>
-            <strong>Behind a load balancer, trust the right hop.</strong> The server
-            caps concurrent sockets per client IP. Without proxy trust it reads the
-            raw socket address, which behind a balancer is the <em>balancer</em> for
-            every player alive — a per-player cap becomes a server-wide ceiling that
-            silently drops player 41. The deployment blueprint sets that flag, and
-            explains why in a comment longer than the setting.
-          </p>
-          <p>
-            <strong>Update notes are written for players.</strong> &ldquo;The bomb now
-            moves in a circle&rdquo;, not &ldquo;refactored
-            <code>explodeBomb()</code>&rdquo;. Each release also gets a hand-drawn SVG
-            in a crude MS-Paint idiom — no anti-aliasing, square caps, flat
-            sixteen-colour fills — and a test refuses any version without one.
-          </p>
-        </div>
-      </article>
 
       <!-- 7 -->
       <article class="chapter" data-rise>
-        <div class="chapter__label"><span class="n">07</span><h2>What changed across iterations</h2></div>
+        <div class="chapter__label"><span class="n">05</span><h2>How it grew</h2></div>
         <div class="chapter__body">
-          <p class="prose quiet">
-            From the game&rsquo;s own update log, written for the person playing
-            rather than the person reading the diff.
-          </p>
           <div class="iterations">
-            <div class="iteration"><p class="when">v8.0</p><p class="what"><b>Honest arrows, one-press sounds, a host who can steer.</b> The point at which the arena stopped lying about where the bomb was going.</p></div>
-            <div class="iteration"><p class="when">v8.1</p><p class="what"><b>The bomb goes round the table.</b> Random passing replaced with one seat clockwise — the change that made the game readable.</p></div>
-            <div class="iteration"><p class="when">v8.2</p><p class="what"><b>You can see what you&rsquo;re typing.</b> The letter tray, and the reveal card that shows the correct spelling beside what you actually wrote.</p></div>
-            <div class="iteration"><p class="when">v8.5</p><p class="what"><b>Every word, reconsidered.</b> A full pass over the word bank and its difficulty model.</p></div>
-            <div class="iteration"><p class="when">v8.6</p><p class="what"><b>Your data, and the button that deletes it.</b> Published privacy and terms pages, and a real delete path.</p></div>
-            <div class="iteration"><p class="when">v8.7</p><p class="what"><b>A clock that actually moves.</b> The fuse became the server&rsquo;s clock rendered, rather than each browser&rsquo;s guess at it.</p></div>
-            <div class="iteration"><p class="when">v8.8</p><p class="what"><b>The arena finally uses the screen you gave it.</b> Layout that adapts to the device instead of shrinking one design.</p></div>
-            <div class="iteration"><p class="when">v9.0</p><p class="what"><b>SpellBomb is a Discord Activity now</b> — the same client, the same rooms, one shared world.</p></div>
-            <div class="iteration"><p class="when">v9.1</p><p class="what"><b>Word Rush</b> — sixty seconds, seven letters, everybody at once. A second mode built entirely on the first one&rsquo;s foundations.</p></div>
-            <div class="iteration"><p class="when">v9.2</p><p class="what"><b>The shop gets a display case, and Word Rush stops arguing with you.</b> Cosmetics you can actually see, and rules disputes resolved in the engine.</p></div>
-            <div class="iteration"><p class="when">v9.3</p><p class="what"><b>The lobby answers back, and you can see how fast you spell.</b> Live words-per-minute and accuracy, measured locally for responsiveness and authoritatively on the server.</p></div>
+            <div class="iteration"><p class="when">v8.1</p><p class="what"><b>The bomb goes round the table</b>, one seat at a time, so you can see it coming.</p></div>
+            <div class="iteration"><p class="when">v8.2</p><p class="what"><b>The letter tray</b>, and a reveal that shows the right spelling next to yours.</p></div>
+            <div class="iteration"><p class="when">v9.0</p><p class="what"><b>SpellBomb inside Discord.</b></p></div>
+            <div class="iteration"><p class="when">v9.1</p><p class="what"><b>Word Rush</b>, a second game mode.</p></div>
+            <div class="iteration"><p class="when">v9.8</p><p class="what"><b>Daily challenges, rivals and chests.</b></p></div>
+            <div class="iteration"><p class="when">v14.0</p><p class="what"><b>Twitch chat joins as a player</b>, and one Play now button starts a match.</p></div>
           </div>
         </div>
       </article>
 
       <!-- 8 -->
       <article class="chapter" data-rise>
-        <div class="chapter__label"><span class="n">08</span><h2>What comes next</h2></div>
+        <div class="chapter__label"><span class="n">06</span><h2>What comes next</h2></div>
         <div class="chapter__body prose">
           <ul class="bullets">
-            <li><b>Close the Everyone Spells hole properly.</b> Render dictation server-side and ship audio, not text. Until then the mode stays labelled a party mode among people who trust each other.</li>
-            <li><b>A host that never sleeps.</b> It is deployed on Render from the repository&rsquo;s own blueprint; the free tier spins down when nobody is playing, and a paid instance would make the first join instant.</li>
-            <li><b>More of the room&rsquo;s own voice.</b> Word Rush&rsquo;s announcer and awards are the most-liked part of a match, and Passed Bomb has not had that treatment yet.</li>
+            <li><b>Spoken words in Everyone Spells</b>, so the word is heard rather than read.</li>
+            <li><b>An always-on server</b>, so the first join is instant.</li>
+            <li><b>An announcer for Passed Bomb</b>, like the one Word Rush already has.</li>
           </ul>
         </div>
       </article>
 
       <!-- 9 -->
       <article class="chapter" data-rise>
-        <div class="chapter__label"><span class="n">09</span><h2>Where to find it</h2></div>
+        <div class="chapter__label"><span class="n">07</span><h2>Where to find it</h2></div>
         <div class="chapter__body prose">
           <p>
-            Live at <b>spell-bob.onrender.com</b> &mdash; open it, host a room, and send
-            the four-letter code to whoever is nearby. The repository is
-            <b>private</b>; ask and I will walk you through the server.
+            Open it, host a room, and send the code to whoever is nearby.
           </p>
           <div class="btn-row mt-3">
-            <a class="btn btn--primary" href="https://spell-bob.onrender.com/" target="_blank" rel="noopener">Play it live <span class="arrow" aria-hidden="true">&rarr;</span><span class="vh"> (opens in a new tab)</span></a>
-            <a class="btn" href="mailto:connor.eppolito803@myci.csuci.edu?subject=SpellBomb">Ask for a walkthrough</a>
+            <a class="btn btn--primary" href="https://cvree.github.io/spellbomb/" target="_blank" rel="noopener">Play it live <span class="arrow" aria-hidden="true">&rarr;</span><span class="vh"> (opens in a new tab)</span></a>
+            <a class="btn" href="https://github.com/cvree/spellbomb" rel="noopener">Source on GitHub <span class="arrow" aria-hidden="true">&rarr;</span></a>
             <a class="btn" href="index.html#work">Back to all work <span class="arrow" aria-hidden="true">&rarr;</span></a>
           </div>
         </div>
@@ -550,7 +428,7 @@
         <h3>Elsewhere</h3>
         <ul>
           <li><a href="mailto:connor.eppolito803@myci.csuci.edu">Email</a></li>
-          <li><a href="https://www.linkedin.com/in/connor-eppolito-2aba63310/" rel="me noopener">LinkedIn</a></li>
+          <li><a href="https://www.linkedin.com/in/connor-eppolito/" rel="me noopener">LinkedIn</a></li>
           <li><a href="https://github.com/cvree" rel="me noopener">GitHub</a></li>
         </ul>
       </div>

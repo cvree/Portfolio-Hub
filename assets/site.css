@@ -1470,6 +1470,8 @@ html[data-motion="off"] ::view-transition-new(*){ animation-duration:1ms !import
   font-family:var(--mono);
   font-size:.72rem;
   letter-spacing:.06em;
+  line-height:1.6;
+  text-wrap:balance;
   color:var(--text-quiet);
 }
 
@@ -3710,6 +3712,40 @@ html:not(.js) .rail__head{ display:none; }
   font-size:.64rem; letter-spacing:.14em; text-transform:uppercase; color:var(--text-quiet);
 }
 
+/* --- a product with no screen of its own ------------------------------------
+   Dodo lives inside Discord, so its tile shows the shape of a conversation
+   with it rather than a capture of somebody's private server. The lines are
+   the examples its own README gives, and the whole panel is aria-hidden: the
+   description under it is the fact. */
+
+.chatmock{
+  display:flex; flex-direction:column; justify-content:flex-start; gap:.45rem;
+  padding:clamp(.75rem,2vw,1.1rem) clamp(.9rem,2.6vw,1.4rem) 2.6rem;
+  background:
+    radial-gradient(80% 100% at 20% 0%, color-mix(in srgb, #5865f2 22%, transparent), transparent 70%),
+    var(--ink-raised);
+}
+.chatmock .tape{ --tape-y:auto; top:auto; bottom:.55rem; --tape-r:-3deg; }
+.tile:hover .chatmock .tape,
+.tile:focus-within .chatmock .tape{ --tape-r:0deg; bottom:-2.6rem; }
+.chatmock__row{
+  align-self:flex-start; max-width:88%;
+  font:500 clamp(.72rem,1.3vw,.82rem)/1.35 var(--ui); color:var(--text);
+  padding:.45rem .7rem; border-radius:10px 10px 10px 3px;
+  background:color-mix(in srgb, var(--text) 8%, transparent);
+  border:1px solid var(--line);
+}
+.chatmock__row--me{
+  align-self:flex-end; border-radius:10px 10px 3px 10px;
+  background:color-mix(in srgb, #5865f2 26%, transparent);
+  border-color:color-mix(in srgb, #5865f2 45%, transparent);
+}
+.chatmock__who{
+  display:block; margin-bottom:.15rem;
+  font:500 .6rem/1 var(--mono); letter-spacing:.12em; text-transform:uppercase;
+  color:var(--text-quiet);
+}
+
 /* --- the filter ------------------------------------------------------------- */
 
 .shelf__bar{
@@ -3764,7 +3800,7 @@ html:not(.js) .rail__head{ display:none; }
     animation:stamp-thunk 620ms cubic-bezier(.2,1.6,.4,1) both;
     animation-delay:calc(var(--i, 0) * 40ms + 500ms);
   }
-  .js:not([data-motion="off"]) [data-motion="sort"].is-in .tile--soon .soon__stamp{ animation-delay:calc((var(--i, 0) - 9) * 140ms + 700ms); }
+  .js:not([data-motion="off"]) [data-motion="sort"].is-in .tile--soon .soon__stamp{ animation-delay:calc((var(--i, 0) - 11) * 140ms + 700ms); }
 }
 @keyframes tape-crawl{ to{ transform:translateX(-50%); } }
 @keyframes soon-sweep{

@@ -99,13 +99,13 @@ test('the fragment works with no script at all', async ({ browser }) => {
 test('the smaller pieces came with it, and the status key that explains them', async ({ page }) => {
   await page.goto('index.html', { waitUntil: 'load' });
   const section = page.locator('#work');
-  await expect(section.locator('.th__key dt')).toHaveText(['Live', 'In progress', 'Experiment', 'Updates soon']);
-  await expect(section.locator('.tiles .tile')).toHaveCount(13);
+  await expect(section.locator('.th__key')).toHaveCount(0);
+  await expect(section.locator('.tiles .tile')).toHaveCount(15);
   /* Everything that runs carries a capture of itself running and its current
      version. What has only a name gets a stamp, not a capture pretending. */
-  await expect(section.locator('.tiles .tile__shot img')).toHaveCount(9);
+  await expect(section.locator('.tiles .tile__shot img')).toHaveCount(10);
   await expect(section.locator('.tiles .tile--soon .soon__stamp')).toHaveCount(4);
-  await expect(section.locator('.tiles .tile__v')).toHaveCount(13);
+  await expect(section.locator('.tiles .tile__v')).toHaveCount(15);
   await expect(section.getByRole('link', { name: /^Story Atlas \(opens/ })).toHaveAttribute(
     'href',
     'https://cvree.github.io/Story-Atlas/'
@@ -116,7 +116,7 @@ test('in progress wears the tape, and the tape is never the only word for it', a
   await page.goto('index.html', { waitUntil: 'load' });
   const wip = page.locator('#work .tile[data-status~="building"]');
   const n = await wip.count();
-  expect(n).toBe(3);
+  expect(n).toBe(4);
   /* the six rooms are finished enough to go without it */
   await expect(page.locator('#work .wk .tape')).toHaveCount(0);
   await expect(page.locator('#work')).not.toContainText(/wet paint/i);
@@ -147,8 +147,8 @@ test('the shelf narrows with four toggle buttons and says what it did', async ({
   await expect(all).toHaveAttribute('aria-pressed', 'true');
 
   await bar.getByRole('button', { name: /In progress/ }).click();
-  await expect(page.locator('.tiles .tile:visible')).toHaveCount(3);
-  await expect(page.locator('[data-shelf-status]')).toHaveText('Showing 3 projects in progress.');
+  await expect(page.locator('.tiles .tile:visible')).toHaveCount(4);
+  await expect(page.locator('[data-shelf-status]')).toHaveText('Showing 4 projects in progress.');
   await expect(bar.getByRole('button', { name: /In progress/ })).toHaveAttribute('aria-pressed', 'true');
   await expect(all).toHaveAttribute('aria-pressed', 'false');
 
@@ -156,10 +156,10 @@ test('the shelf narrows with four toggle buttons and says what it did', async ({
   await expect(page.locator('.tiles .tile:visible')).toHaveCount(4);
 
   await bar.getByRole('button', { name: /Live/ }).click();
-  await expect(page.locator('.tiles .tile:visible')).toHaveCount(8);
+  await expect(page.locator('.tiles .tile:visible')).toHaveCount(9);
 
   await all.click();
-  await expect(page.locator('.tiles .tile:visible')).toHaveCount(13);
+  await expect(page.locator('.tiles .tile:visible')).toHaveCount(15);
 });
 
 test('with no script, the shelf is simply all of it and offers no buttons that do nothing', async ({ browser }) => {
@@ -167,19 +167,19 @@ test('with no script, the shelf is simply all of it and offers no buttons that d
   const page = await ctx.newPage();
   await page.goto('index.html', { waitUntil: 'load' });
   await expect(page.locator('[data-shelf-bar]')).toBeHidden();
-  await expect(page.locator('.tiles .tile:visible')).toHaveCount(13);
+  await expect(page.locator('.tiles .tile:visible')).toHaveCount(15);
   await ctx.close();
 });
 
 test('every project on the home page states the version it is at', async ({ page }) => {
   await page.goto('index.html', { waitUntil: 'load' });
-  /* Six rooms, nine running tiles, and one version on each — the number a visitor
+  /* Six rooms, the running tiles, and one version on each — the number a visitor
      needs to know whether what they are reading about is what is deployed. */
   const versions = await page
     .locator('#work .wk__meta .chip, #work .tile__v')
     .evaluateAll((els) => els.map((e) => (e.textContent || '').trim()).filter((t) => /^v?\d+\.\d+/.test(t)));
   expect(versions).toEqual([
-    'v9.3.0', 'v1.39.0', 'v0.1.0', 'v1.0.0', 'v1.0.1', 'v0.1.0',
-    'v2.31.0', 'v0.2.0-preview', 'v1.0.0', 'v1.0.0', 'v1.0.0', 'v0.1.0', 'v1.0.0', 'v1.1.0',
+    'v14.1.0', 'v1.40.0', 'v0.1.0', 'v1.0.0', 'v1.0.1', 'v0.1.0',
+    'v2.31.0', 'v0.3.0', 'v1.0.0', 'v1.0.0', 'v1.0.0', 'v1.0.0', 'v1.0.0', 'v1.0.0', 'v1.2.0',
   ]);
 });

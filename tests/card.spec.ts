@@ -9,7 +9,7 @@ import { test, expect, Page } from '@playwright/test';
 
 const ROUTES = [
   { k: /email/i, href: 'mailto:connor.eppolito803@myci.csuci.edu' },
-  { k: /linkedin/i, href: 'https://www.linkedin.com/in/connor-eppolito-2aba63310/' },
+  { k: /linkedin/i, href: 'https://www.linkedin.com/in/connor-eppolito/' },
   { k: /github/i, href: 'https://github.com/cvree' },
   { k: /résumé/i, href: 'resume.html' },
 ];

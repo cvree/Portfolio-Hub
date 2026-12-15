@@ -551,7 +551,7 @@ mobile design, not a fallback for it.
 | 02 | Bellwether | **accumulate** | The stage opens from a wide slice to the full tall record; one real chart line draws; the solar arc the product computes runs once behind it. |
 | 03 | Phlebotomy Exam Prep | **order** | Six real tube cards, in the six CLSI positions with their real additives, arrive in the wrong seats, travel to the right ones and lock. The graded capture resolves only once the sequence is correct. |
 | 04 | Manifester | **fold** | Builder and player fold toward one another; the orb takes exactly one breath; one real line of interface text arrives; the scene goes still. |
-| 05 | OWCS Comp Tracker | **scan** | One scan line crosses the detected timeline; five detected rows arrive out of order and snap into the reviewed one, with the row under the confidence gate still marked. |
+| 05 | StatSparrOW | **scan** | One scan line crosses the detected timeline; five detected rows arrive out of order and snap into the reviewed one, with the row under the confidence gate still marked. |
 | 06 | PaperAnimator | **cite** | A highlight is drawn on the page, a curved tether runs from it to the scene it produced, and the page performs one shallow fold. |
 
 No transition is fade-only or scale-only. No two rooms share a law.
