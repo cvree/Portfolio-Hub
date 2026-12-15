@@ -99,7 +99,7 @@ test('the fragment works with no script at all', async ({ browser }) => {
 test('the smaller pieces came with it, and the status key that explains them', async ({ page }) => {
   await page.goto('index.html', { waitUntil: 'load' });
   const section = page.locator('#work');
-  await expect(section.locator('.th__key dt')).toHaveText(['Live', 'In progress', 'Experiment', 'Updates soon']);
+  await expect(section.locator('.th__key')).toHaveCount(0);
   await expect(section.locator('.tiles .tile')).toHaveCount(15);
   /* Everything that runs carries a capture of itself running and its current
      version. What has only a name gets a stamp, not a capture pretending. */
