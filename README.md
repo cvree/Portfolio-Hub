@@ -134,18 +134,19 @@ maintained here:
 
 | Project | Version | Where the number lives |
 | --- | --- | --- |
-| SpellBomb | 9.3.0 | `package.json` |
-| Bellwether | 1.39.0 | `package.json`, and the top of its `CHANGELOG.md` |
+| SpellBomb | 14.1.0 | `package.json` |
+| Bellwether | 1.40.0 | `package.json`, and the top of its `CHANGELOG.md` |
 | Phlebotomy Exam Prep | 0.1.0 | `package.json` |
 | Manifester | 1.0.0 | `package.json` |
-| OWCS Comp Tracker | 1.0.1 | `desktop/owcs_desktop/__init__.py` (`__version__`) |
+| StatSparrOW | 1.0.1 | `desktop/owcs_desktop/__init__.py` (`__version__`) |
 | PaperAnimator | 0.1.0 | `package.json` |
 | APEX | 2.31.0 | `package.json`, and the top of its `CHANGELOG.md` |
-| Ready Up | 0.2.0-preview | `package.json` |
+| Ready Up | 0.3.0 | `package.json` |
 | Voice Stat - OW | 1.0.0 | `package.json` |
-| Story Atlas · TwoDo · ReadLoud | 1.0.0 | `package.json` |
-| This site | 1.1.0 | `package.json` |
-| Tiny Vials | 0.1.0 | `package.json` |
+| Story Atlas · TwoDo · ReadLoud · Dodo | 1.0.0 | `package.json` |
+| This site | 1.2.0 | `package.json` |
+| Tiny Vials | 1.0.0 | `package.json` |
+| Sol Survivor | shown as *Space Apps 2026* | its `package.json` still reads the 0.1.0 scaffold default |
 
 A version appears in three places per product and they have to agree: the chip
 in the case study's hero, the `Version` row in its at-a-glance list, and the
@@ -169,7 +170,7 @@ None of them is a mockup, a logo, a landing page or an empty state.
 | Bellwether | `hero-bellwether-dashboard.webp` | The 1.39.0 production build with the app's own "Look around with example data" set (~34 days), at the phone width the app is designed for. The History capture is the same session. |
 | Phlebotomy Exam Prep | `hero-phlebotomy-order-of-draw.webp` | The Order of Draw drill in the production static export, shuffled and waiting; the supporting shots are a graded attempt and a real progress screen after a ten-question session. |
 | Manifester | `hero-manifester-player.webp` | The expanded player, eight passes into a live ten-minute session built in the app's own editor. |
-| OWCS Comp Tracker | `hero-owcs-review.webp` | The Review screen served from the repository, on the committed Al Qadsiah vs Twisted Minds (Nepal) production dataset. |
+| StatSparrOW | `hero-statsparrow-meta.webp` | The public Meta page served from the repository on its committed data (7 days, all regions, 74 maps), December 2026. The Review screen (`hero-owcs-review.webp`) is the same repository on the Al Qadsiah vs Twisted Minds (Nepal) production dataset. |
 | PaperAnimator | `hero-paperanimator-thread.webp` | Two scenes marked on the app's own generated sample paper, with the source thread drawn back to the exact words. |
 
 Wide 16:10 captures scroll inside their own frame below 700 px rather than
@@ -181,13 +182,13 @@ layout actually is.
 repository's README, changelog, test suite, deployment configuration and running
 build. Where a repository is private, the site says so instead of publishing a
 link that will not open. Where a project documents a limitation, the case study
-carries it. Facts were read in **August 2026**; if a project moves on, the copy
+carries it. Facts were read in **August 2026** and brought up to date in **December 2026**; if a project moves on, the copy
 should move with it.
 
 Live-project links point at each repository's own GitHub Pages deployment,
 taken from that repository's Pages configuration. SpellBomb is the exception:
 it needs a running Node server, so it is hosted on Render at
-<https://spell-bob.onrender.com/>, from a private repository.
+<https://spell-bob.onrender.com/>, from its public repository.
 
 ## THE PROJECTION — the identity hero
 
@@ -394,7 +395,7 @@ with its own copy, which is the mobile design rather than a fallback for it.
 | 02 | Bellwether | **accumulate** | the stage opens from a wide slice to the full tall record; one real chart line draws; the solar arc the product computes runs once |
 | 03 | Phlebotomy Exam Prep | **order** | six real tube cards, in the six CLSI positions with their real additives, arrive in the wrong seats and lock into the right ones |
 | 04 | Manifester | **fold** | builder and player fold together; the orb takes exactly one breath; one real line of interface text arrives |
-| 05 | OWCS Comp Tracker | **scan** | one scan line crosses the detected timeline; five detected rows snap into the reviewed one, the row under the confidence gate still marked |
+| 05 | StatSparrOW | **scan** | one scan line crosses the detected timeline; five detected rows snap into place beside the published Meta page, the row under the confidence gate still marked |
 | 06 | PaperAnimator | **cite** | a highlight is drawn, a curved tether runs from it to the scene it produced, and the page performs one shallow fold |
 
 No transition is fade-only or scale-only, and no two rooms share a law.
@@ -415,13 +416,13 @@ a real description of what is in it, and no capture appears twice.
 **The Order of Draw appears here and nowhere earlier.** It is the payoff of
 project 03, not the site's opening image.
 
-**Below the six, the shelf.** Everything else, in one grid of thirteen, and
+**Below the six, the shelf.** Everything else, in one grid of fifteen, and
 each tile looks like what it is:
 
 | State | What it looks like | Who is in it today |
 | --- | --- | --- |
-| **Live** | A capture of the thing running, its version, and a link that opens it | ReadLoud, Story Atlas, Tiny Vials, TwoDo, Remy Dee, this site — and APEX and Voice Stat, which are live *and* still being built |
-| **In progress** | Two strips of caution tape across the capture — *In progress ◆ Still cooking* on one, a line written for that project on the other — crawling slowly in opposite directions. Hover or focus the tile and the tape peels back so you can see underneath | APEX, Ready Up, Voice Stat - OW. The six rooms above the shelf never wear it |
+| **Live** | A capture of the thing running, its version, and a link that opens it | Sol Survivor, ReadLoud, Story Atlas, Tiny Vials, TwoDo, Remy Dee, this site — and APEX and Voice Stat, which are live *and* still being built |
+| **In progress** | Two strips of caution tape across the capture — *In progress ◆ Still cooking* on one, a line written for that project on the other — crawling slowly in opposite directions. Hover or focus the tile and the tape peels back so you can see underneath | APEX, Ready Up, Voice Stat - OW, and Dodo, a Discord bot with no screen of its own, whose tile shows the shape of a conversation from its README instead of a capture. The six rooms above the shelf never wear it |
 | **Updates soon** | No capture, because there is nothing to capture: a monitor waiting for a signal, and a rubber stamp that lands once when the shelf scrolls in | EpiMap, Steady, Medical Terminology Trainer, manymini |
 
 "In progress" means the repository has been worked on in the last few weeks
@@ -529,7 +530,7 @@ means something about the thing it belongs to:
 | Bellwether | one slow circadian rise across the whole width | 5.2 s |
 | Phlebotomy Exam Prep | a clean clinical trace: isoelectric baseline, three PQRST complexes | 2.6 s |
 | Manifester | a breath — long, even, beginning and ending on the line | 6.4 s |
-| OWCS Comp Tracker | a square-wave swap timeline: compositions hold, then change | 2.0 s |
+| StatSparrOW | a square-wave swap timeline: compositions hold, then change | 2.0 s |
 | PaperAnimator | a page fold: flat stock, one hard crease, flat again | 4.6 s |
 
 All six are authored with the same twenty-five points, so one is interpolated
@@ -623,7 +624,7 @@ Six layers, and each one can fail without taking the one below it with it.
    | Bellwether | `grow` | Days, ratings and lab values materialise into a record; the timeline physically grows between related evidence. Teal is living data, not a glow. |
    | Phlebotomy Exam Prep | `sequence` | Clinical steps settle in the correct order and a hairline connects each to the next. Calm and exact, with no blood-related spectacle. |
    | Manifester | `breathe` | One finite inhale and exhale, then stillness — a session that ends, which is what the product is. Nothing pulses forever and nothing plays sound. |
-   | OWCS Comp Tracker | `sort` | Rows arrive out of order and snap into a structure you can read down. Alignment is the reward. |
+   | StatSparrOW | `sort` | Rows arrive out of order and snap into a structure you can read down. Alignment is the reward. |
    | PaperAnimator | `unfold` | A page opens into a scene: clipping, perspective and layered planes, source to product. |
 
    None of the six is applied to a page it does not belong to.

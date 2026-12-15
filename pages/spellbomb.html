@@ -16,8 +16,8 @@ desc: A real-time multiplayer party spelling game. One authoritative Node server
     <p class="case-hero__top" data-rise>
       <span data-vt="accent-spellbomb" class="chip chip--live"><span class="led" aria-hidden="true"></span>Live</span>
       <span class="chip">Live multiplayer</span>
-      <span class="chip">v9.3.0</span>
-      <span class="chip">Private repository</span>
+      <span class="chip">v14.1.0</span>
+      <span class="chip">Node · Socket.IO</span>
     </p>
 
     <h1 class="h1" id="page-h" data-vt="title-spellbomb" data-rise style="--d:60ms">SpellBomb</h1>
@@ -27,13 +27,16 @@ desc: A real-time multiplayer party spelling game. One authoritative Node server
       One person hosts; everyone else joins from their own phone with a link or a
       four-letter code. A Node server owns the fuse, the hearts, the word and every
       outcome — browsers only send intent. Two modes share those rooms, that
-      economy and that leaderboard, and the whole thing runs as a Discord Activity
-      without becoming a second game.
+      economy and that leaderboard. It runs as a Discord Activity, and a streamer
+      can give their Twitch chat a seat at the table.
     </p>
 
     <div class="btn-row case-hero__actions" data-rise style="--d:210ms">
       <a class="btn btn--primary" href="https://spell-bob.onrender.com/" target="_blank" rel="noopener">
         Play it live <span class="arrow" aria-hidden="true">&rarr;</span><span class="vh"> (opens in a new tab)</span>
+      </a>
+      <a class="btn" href="https://github.com/cvree/spellbomb" rel="noopener">
+        Source on GitHub <span class="arrow" aria-hidden="true">&rarr;</span>
       </a>
     </div>
     <p class="quiet small mt-3" data-rise style="max-width:36em">
@@ -94,16 +97,21 @@ desc: A real-time multiplayer party spelling game. One authoritative Node server
             devices. The host opens a room, everybody joins with a four-letter code,
             and one server keeps every bomb, heart and timer in step.
           </p>
+          <p>
+            The front door is one button: <b>Play now</b> seats two bots and starts a
+            match by itself, so nobody has to read a menu before they are playing.
+          </p>
           <p>Two modes, one set of rooms and players:</p>
           <ul class="bullets">
             <li><b>Spell Bomb</b> — a word, a fuse, and a bomb that gets passed. Play it as <i>Passed Bomb</i>, one player at a time, or <i>Everyone Spells</i>, where the whole room answers the same word in secret and it is revealed at once.</li>
             <li><b>Word Rush</b> — sixty seconds, one seven-letter honeycomb, everybody at once. Three rounds, cumulative scores, and a word wall at the end showing what the room found and what it walked past.</li>
+            <li><b>Twitch Chat seat</b> — the server reads a channel&rsquo;s chat anonymously and read-only. On chat&rsquo;s turn every viewer&rsquo;s latest message is a vote, and the most popular spelling is judged like anybody else&rsquo;s answer.</li>
           </ul>
           <dl class="facts" data-motion="impact">
             <div><dt>Runtime</dt><dd>Node 18+, Express, Socket.IO</dd></div>
             <div><dt>Persistence</dt><dd>Postgres, with a JSON-file fallback</dd></div>
             <div><dt>Rush puzzles</dt><dd>260 pre-built honeycombs</dd></div>
-            <div><dt>Version</dt><dd>9.3.0</dd></div>
+            <div><dt>Version</dt><dd>14.1.0</dd></div>
           </dl>
         </div>
       </article>
@@ -285,17 +293,19 @@ desc: A real-time multiplayer party spelling game. One authoritative Node server
             rather than the person reading the diff.
           </p>
           <div class="iterations">
-            <div class="iteration"><p class="when">v8.0</p><p class="what"><b>Honest arrows, one-press sounds, a host who can steer.</b> The point at which the arena stopped lying about where the bomb was going.</p></div>
             <div class="iteration"><p class="when">v8.1</p><p class="what"><b>The bomb goes round the table.</b> Random passing replaced with one seat clockwise — the change that made the game readable.</p></div>
             <div class="iteration"><p class="when">v8.2</p><p class="what"><b>You can see what you&rsquo;re typing.</b> The letter tray, and the reveal card that shows the correct spelling beside what you actually wrote.</p></div>
-            <div class="iteration"><p class="when">v8.5</p><p class="what"><b>Every word, reconsidered.</b> A full pass over the word bank and its difficulty model.</p></div>
             <div class="iteration"><p class="when">v8.6</p><p class="what"><b>Your data, and the button that deletes it.</b> Published privacy and terms pages, and a real delete path.</p></div>
             <div class="iteration"><p class="when">v8.7</p><p class="what"><b>A clock that actually moves.</b> The fuse became the server&rsquo;s clock rendered, rather than each browser&rsquo;s guess at it.</p></div>
-            <div class="iteration"><p class="when">v8.8</p><p class="what"><b>The arena finally uses the screen you gave it.</b> Layout that adapts to the device instead of shrinking one design.</p></div>
             <div class="iteration"><p class="when">v9.0</p><p class="what"><b>SpellBomb is a Discord Activity now</b> — the same client, the same rooms, one shared world.</p></div>
             <div class="iteration"><p class="when">v9.1</p><p class="what"><b>Word Rush</b> — sixty seconds, seven letters, everybody at once. A second mode built entirely on the first one&rsquo;s foundations.</p></div>
             <div class="iteration"><p class="when">v9.2</p><p class="what"><b>The shop gets a display case, and Word Rush stops arguing with you.</b> Cosmetics you can actually see, and rules disputes resolved in the engine.</p></div>
             <div class="iteration"><p class="when">v9.3</p><p class="what"><b>The lobby answers back, and you can see how fast you spell.</b> Live words-per-minute and accuracy, measured locally for responsiveness and authoritatively on the server.</p></div>
+            <div class="iteration"><p class="when">v9.8</p><p class="what"><b>The Gauntlet leaves the menu and pays in chests.</b> A daily that opens a door, a rival with a name, and a reason to come back tomorrow.</p></div>
+            <div class="iteration"><p class="when">v10.5</p><p class="what"><b>Word Rush opens with a film, and it is about your board.</b> Sound, combos you can watch running out, and a box that says what a word is worth before you send it.</p></div>
+            <div class="iteration"><p class="when">v10.8</p><p class="what"><b>The round is the only room there is.</b> A running match pulls everybody in, and leaving one is a forfeit asked for properly.</p></div>
+            <div class="iteration"><p class="when">v14.0</p><p class="what"><b>Your chat gets a seat, and the front door is one button.</b> Twitch chat plays as one player, Play now starts a match with bots, and errors are drawn by hand.</p></div>
+            <div class="iteration"><p class="when">v14.1</p><p class="what"><b>A way out of the lobby, and a smoother game.</b> Light on the right things, and a frame budget the arena now keeps.</p></div>
           </div>
         </div>
       </article>
@@ -306,7 +316,7 @@ desc: A real-time multiplayer party spelling game. One authoritative Node server
         <div class="chapter__body prose">
           <ul class="bullets">
             <li><b>Close the Everyone Spells hole properly.</b> Render dictation server-side and ship audio, not text. Until then the mode stays labelled a party mode among people who trust each other.</li>
-            <li><b>A host that never sleeps.</b> It is deployed on Render from the repository&rsquo;s own blueprint; the free tier spins down when nobody is playing, and a paid instance would make the first join instant.</li>
+            <li><b>A host that never sleeps.</b> A GitHub Pages doorway now wakes the Render server the moment somebody arrives, but the free tier still spins down when nobody is playing; a paid instance would make the first join instant.</li>
             <li><b>More of the room&rsquo;s own voice.</b> Word Rush&rsquo;s announcer and awards are the most-liked part of a match, and Passed Bomb has not had that treatment yet.</li>
           </ul>
         </div>
@@ -318,12 +328,12 @@ desc: A real-time multiplayer party spelling game. One authoritative Node server
         <div class="chapter__body prose">
           <p>
             Live at <b>spell-bob.onrender.com</b> &mdash; open it, host a room, and send
-            the four-letter code to whoever is nearby. The repository is
-            <b>private</b>; ask and I will walk you through the server.
+            the four-letter code to whoever is nearby. The source, the full
+            changelog and the test suite are public on GitHub.
           </p>
           <div class="btn-row mt-3">
             <a class="btn btn--primary" href="https://spell-bob.onrender.com/" target="_blank" rel="noopener">Play it live <span class="arrow" aria-hidden="true">&rarr;</span><span class="vh"> (opens in a new tab)</span></a>
-            <a class="btn" href="mailto:connor.eppolito803@myci.csuci.edu?subject=SpellBomb">Ask for a walkthrough</a>
+            <a class="btn" href="https://github.com/cvree/spellbomb" rel="noopener">Source on GitHub <span class="arrow" aria-hidden="true">&rarr;</span></a>
             <a class="btn" href="index.html#work">Back to all work <span class="arrow" aria-hidden="true">&rarr;</span></a>
           </div>
         </div>

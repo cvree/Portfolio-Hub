@@ -42,7 +42,7 @@ test.describe('the printed résumé', () => {
     }
     await expect(page.getByText('Expected Dec 2026')).toBeVisible();
     /* Every entry of the journey reaches paper, in the order it is read in. */
-    await expect(page.locator('.jour__row')).toHaveCount(8);
+    await expect(page.locator('.jour__row')).toHaveCount(9);
     const order = await page.$$eval('.jour__row .cv__role', (els) => els.map((e) => e.textContent?.trim()));
     expect(order[0]).toBe('Bachelor of Science, Health Science');
     expect(order[order.length - 1]).toBe('Computer Engineering coursework');

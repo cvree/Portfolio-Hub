@@ -1,43 +1,47 @@
 <!--meta
 path: owcs-comp-tracker.html
-title: OWCS Comp Tracker — Connor Eppolito
-ogtitle: OWCS Comp Tracker — a broadcast, made auditable
+title: StatSparrOW — Connor Eppolito
+ogtitle: StatSparrOW — what is winning in pro Overwatch
 nav: work
 surface: ink
 physics: sort
 accent: owcs
 ogtype: article
-image: assets/projects/owcs/hero-owcs-review.webp
-desc: A $0, no-build pipeline that turns an esports broadcast VOD into an auditable hero-composition timeline — computational HUD calibration, template-matched detection that returns UNKNOWN rather than guessing, a temporal swap model, and a human review gate where every read sits beside the frame it came from.
+image: assets/projects/owcs/hero-statsparrow-meta.webp
+desc: StatSparrOW is a public stats site for the Overwatch Champions Series — S tier, comps, bans, matches and player POVs, kept current by scheduled jobs — built on a $0, no-build pipeline that turns an esports broadcast VOD into an auditable hero-composition timeline — computational HUD calibration, template-matched detection that returns UNKNOWN rather than guessing, a temporal swap model, and a human review gate where every read sits beside the frame it came from.
 -->
 
 <section class="case-hero" aria-labelledby="page-h">
   <div class="shell">
     <p class="case-hero__top" data-rise>
       <span data-vt="accent-owcs" class="chip chip--live"><span class="led" aria-hidden="true"></span>Live</span>
-      <span class="chip">Computer vision</span>
+      <span class="chip">Esports analytics</span>
       <span class="chip">v1.0.1</span>
-      <span class="chip">Python · OpenCV · SQLite</span>
-      <span class="chip">107 test modules</span>
+      <span class="chip">Python · OpenCV · SQLite · JS</span>
+      <span class="chip">131 test modules</span>
     </p>
 
-    <h1 class="h1" id="page-h" data-vt="title-owcs" data-rise style="--d:60ms">OWCS<br />Comp Tracker</h1>
-    <p class="case-hero__sub" data-rise style="--d:110ms">A broadcast is a video of a match, not a record of one.</p>
+    <h1 class="h1" id="page-h" data-vt="title-owcs" data-rise style="--d:60ms">StatSparrOW</h1>
+    <p class="case-hero__sub" data-rise style="--d:110ms">What is winning in pro Overwatch, this week.</p>
 
     <p class="case-hero__lede" data-rise style="--d:160ms">
-      Paste a link to an Overwatch Champions Series VOD and get back an auditable
-      hero-composition timeline: HUD calibration, live-versus-replay frame
-      classification, template-matched detection with a temporal swap model, a staged
-      SQLite database, and a static site that renders the result with click-through
-      evidence. Plain Python and OpenCV behind it, plain HTML, CSS and JavaScript in
-      front. No frameworks, no server, no paid services.
+      A public stats site for the Overwatch Champions Series. Pick a time range
+      and a region and it answers what a team asks before a match: which heroes
+      are S tier, which comps win on which map, what gets banned, and which pro
+      POVs to watch. Scheduled jobs keep it current every day, and underneath is
+      a $0 computer-vision pipeline that reads hero picks straight off the
+      broadcast and shows the frame behind every read.
+    </p>
+    <p class="quiet small mt-2" data-rise style="--d:180ms;max-width:36em">
+      Formerly <b>OWCS Comp Tracker</b>. The repository and the Windows app keep
+      that name; the public site is StatSparrOW.
     </p>
 
     <div class="btn-row case-hero__actions" data-rise style="--d:210ms">
-      <a class="btn btn--primary" href="https://cvree.github.io/OWCSComp.Tracker/" rel="noopener">
+      <a class="btn btn--primary" href="https://cvree.github.io/StatSparrOW/" rel="noopener">
         Open the live site <span class="arrow" aria-hidden="true">&rarr;</span>
       </a>
-      <a class="btn" href="https://github.com/cvree/OWCSComp.Tracker" rel="noopener">
+      <a class="btn" href="https://github.com/cvree/StatSparrOW" rel="noopener">
         Source on GitHub <span class="arrow" aria-hidden="true">&rarr;</span>
       </a>
     </div>
@@ -66,19 +70,39 @@ desc: A $0, no-build pipeline that turns an esports broadcast VOD into an audita
 </div>
 
 
-<section style="padding-top:0;border:0" aria-label="The review screen">
+<section style="padding-top:0;border:0" aria-label="The Meta page">
   <div class="shell">
     <figure class="shot shotframe" data-motion="sort-in">
-      <img data-vt="shot-owcs" src="assets/projects/owcs/hero-owcs-review-1280.webp"
+      <img data-vt="shot-owcs" src="assets/projects/owcs/hero-statsparrow-meta-1280.webp"
+               srcset="assets/projects/owcs/hero-statsparrow-meta-720.webp 720w,
+               assets/projects/owcs/hero-statsparrow-meta-1280.webp 1280w,
+               assets/projects/owcs/hero-statsparrow-meta.webp 2400w"
+               sizes="(max-width: 1360px) 92vw, 1200px"
+           width="2400" height="1500" loading="eager" fetchpriority="high" decoding="async"
+           alt="The StatSparrOW Meta page on electric blue. A range bar offers 24 hours, 7 days, 30 days and Custom, then All regions, NA, EMEA, Korea, China, Japan and Pacific, and reads Nov 30 to Dec 6, 2026, 74 maps. Below, the S tier: large hero art cards by role, Junker Queen for tank at 27 percent pick, 51.2 percent win and 19 percent ban, Sojourn for damage and Brigitte for support, with Zarya, Reaper and Juno ranked second." />
+        <a class="shotlive" href="https://cvree.github.io/StatSparrOW/" target="_blank" rel="noopener"><span class="vh">Open the live StatSparrOW in a new tab</span><span class="openpill" aria-hidden="true">Open live <span class="openpill__a">&#8599;</span></span></a>
+      <figcaption class="shotframe__cap">
+        The Meta page, served from the repository on its committed data: the last
+        seven days across every region, 74 pro maps, and the S tier by role with
+        each hero&rsquo;s pick, win and ban rate.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section style="padding-top:clamp(2rem,4vw,3rem);border:0" aria-label="The review screen">
+  <div class="shell">
+    <figure class="shot shotframe" data-motion="sort-in">
+      <img src="assets/projects/owcs/hero-owcs-review-1280.webp"
                srcset="assets/projects/owcs/hero-owcs-review-720.webp 720w,
                assets/projects/owcs/hero-owcs-review-1280.webp 1280w,
                assets/projects/owcs/hero-owcs-review.webp 2400w"
                sizes="(max-width: 1360px) 92vw, 1200px"
-           width="2400" height="1500" loading="eager" fetchpriority="high" decoding="async"
-           alt="The OWCS Comp Tracker review screen for Al Qadsiah versus Twisted Minds: fourteen detected slots, fourteen unconfirmed, zero decided by you, with an Approve 3 clean reads button. Below, three round boundaries drawn as time bars from 32:21 to 46:05 with 85 percent confidence each, then a list of detected heroes — Shion at 95 percent over 307 agreeing frames, Symmetra at 90 percent, Mauga at 92, Kiriko twice for two different stints, Juno at 96 — each showing the frame it was read from and Approve, Correct and Flag buttons." />
-        <a class="shotlive" href="https://cvree.github.io/OWCSComp.Tracker/" target="_blank" rel="noopener"><span class="vh">Open the live OWCS Comp Tracker in a new tab</span><span class="openpill" aria-hidden="true">Open live <span class="openpill__a">&#8599;</span></span></a>
+           width="2400" height="1500" loading="lazy" decoding="async"
+           alt="The pipeline&rsquo;s review screen for Al Qadsiah versus Twisted Minds: fourteen detected slots, fourteen unconfirmed, zero decided by you, with an Approve 3 clean reads button. Below, three round boundaries drawn as time bars from 32:21 to 46:05 with 85 percent confidence each, then a list of detected heroes — Shion at 95 percent over 307 agreeing frames, Symmetra at 90 percent, Mauga at 92, Kiriko twice for two different stints, Juno at 96 — each showing the frame it was read from and Approve, Correct and Flag buttons." />
+        <a class="shotlive" href="https://cvree.github.io/StatSparrOW/" target="_blank" rel="noopener"><span class="vh">Open the live StatSparrOW in a new tab</span><span class="openpill" aria-hidden="true">Open live <span class="openpill__a">&#8599;</span></span></a>
       <figcaption class="shotframe__cap">
-        The Review screen on the committed Al Qadsiah versus Twisted Minds (Nepal)
+        Behind the public pages: the Review screen on the committed Al Qadsiah versus Twisted Minds (Nepal)
         dataset. Every detection sits beside the frame it was read from, its
         confidence as a bar, and how many frames agreed. Nothing here is a fact yet.
       </figcaption>
@@ -94,10 +118,21 @@ desc: A $0, no-build pipeline that turns an esports broadcast VOD into an audita
         <div class="chapter__label"><span class="n">01</span><h2>What it is</h2></div>
         <div class="chapter__body prose">
           <p>
-            One workflow, and every page is a step of it: <b>submit a game &rarr;
-            process &rarr; review what was detected &rarr; approve or correct &rarr;
-            published match stats.</b> Five navigation entries, in that order;
-            everything else is reached from the screen it belongs to.
+            Two audiences, one site. <b>Fans</b> get five destinations &mdash;
+            Meta, Comps, Heroes, Matches and Teams &mdash; on one shared time range
+            and region filter: the S tier by role, the most-banned heroes, the best
+            comp on every map, upsets, a season schedule with brackets and calendar
+            export, and a feed of pro player POVs filterable by hero, player, team and
+            tournament. Heroes can switch to Blizzard&rsquo;s own Ranked rates for PC
+            Competitive, and never mixes the two.
+          </p>
+          <p>
+            <b>Admins</b> run the pipeline behind it, and every admin page is a step
+            of one workflow: <b>submit a game &rarr; process &rarr; review what was
+            detected &rarr; approve or correct &rarr; published match stats.</b> The
+            long OWCS history (2,380 maps across 652 matches) comes from a
+            community-maintained spreadsheet, imported as its own labelled layer and
+            never blended with what the pipeline read off the broadcast.
           </p>
           <p>
             It has processed one complete real map end to end, and the page publishing
@@ -111,6 +146,7 @@ desc: A $0, no-build pipeline that turns an esports broadcast VOD into an audita
             <div><dt>Detection</dt><dd>Python + OpenCV, ranked template match</dd></div>
             <div><dt>Store</dt><dd>Staged, idempotent SQLite</dd></div>
             <div><dt>Site</dt><dd>Static HTML/CSS/JS, no build step</dd></div>
+            <div><dt>Kept current by</dt><dd>11 scheduled GitHub Actions jobs</dd></div>
             <div><dt>Hosting cost</dt><dd>$0 — GitHub Pages</dd></div>
             <div><dt>Version</dt><dd>1.0.1</dd></div>
           </dl>
@@ -176,13 +212,13 @@ desc: A $0, no-build pipeline that turns an esports broadcast VOD into an audita
         <div class="chapter__label"><span class="n">&mdash;</span><h2>Confirmed, and rejected</h2></div>
         <div class="chapter__body">
           <figure class="shot shotframe shotframe--wide" tabindex="0" aria-label="Screenshot — scroll sideways to see the full width">
-            <a class="shotlink" href="https://cvree.github.io/OWCSComp.Tracker/" target="_blank" rel="noopener"><img src="assets/projects/owcs/owcs-swaps-1280.webp"
+            <a class="shotlink" href="https://cvree.github.io/StatSparrOW/" target="_blank" rel="noopener"><img src="assets/projects/owcs/owcs-swaps-1280.webp"
                srcset="assets/projects/owcs/owcs-swaps-720.webp 720w,
                assets/projects/owcs/owcs-swaps-1280.webp 1280w,
                assets/projects/owcs/owcs-swaps.webp 1600w"
                sizes="(max-width: 1360px) 92vw, 1200px"
                  width="1600" height="1000" loading="lazy" decoding="async"
-                 alt="The swap review list. Four rows are marked rejected — Kiriko to Shion, Symmetra to Sojourn, Lúcio to Sojourn and one above — each explaining that the candidate was seen once or twice before the original hero returned, which is noise rather than a swap. The last row, Juno to Lúcio at 39:54, is marked confirmed at 82 percent with real before-and-after evidence crops beside it and a Confirm button." /><span class="vh"> Opens the live OWCS Comp Tracker in a new tab.</span><span class="openpill" aria-hidden="true">Open live <span class="openpill__a">&#8599;</span></span></a>
+                 alt="The swap review list. Four rows are marked rejected — Kiriko to Shion, Symmetra to Sojourn, Lúcio to Sojourn and one above — each explaining that the candidate was seen once or twice before the original hero returned, which is noise rather than a swap. The last row, Juno to Lúcio at 39:54, is marked confirmed at 82 percent with real before-and-after evidence crops beside it and a Confirm button." /><span class="vh"> Opens the live StatSparrOW in a new tab.</span><span class="openpill" aria-hidden="true">Open live <span class="openpill__a">&#8599;</span></span></a>
             <figcaption class="shotframe__cap">
               Four rejections and one confirmation, one list, the same amount of
               screen each. The confirmed row is the only one carrying evidence crops,
@@ -225,6 +261,9 @@ desc: A $0, no-build pipeline that turns an esports broadcast VOD into an audita
         <div class="chapter__label"><span class="n">05</span><h2>Current capabilities</h2></div>
         <div class="chapter__body prose">
           <ul class="bullets">
+            <li><b>A meta that answers in one screen.</b> One time range (24 hours, 7 days, 30 days, this patch, last patch or custom dates) and one region switch drive every section: S tier hero cards by role, most banned, best comp per map, upsets and player POVs.</li>
+            <li><b>A schedule that runs itself.</b> Upcoming matches in the viewer&rsquo;s own time zone with a countdown, the season as one lane per region, any event&rsquo;s bracket or standings, and calendar export per series, per event or for everything ahead. Start times are synced from Liquipedia on a schedule.</li>
+            <li><b>Daily feeds.</b> Scheduled jobs pull new pro POV uploads, Blizzard&rsquo;s Ranked hero rates and the community spreadsheet, and commit the result, so the site changes without anybody pushing a button.</li>
             <li><b>One link in.</b> Submit has one required field. The link is classified as you type, offline; known broadcasts autofill the rest; advanced options stay shut; there is exactly one final button.</li>
             <li><b>The site fills itself.</b> A scheduled scan reads every verified official channel and produces a discovery layer: each broadcast with the event, stage, day and region <em>its own title states</em>, <code>null</code> where it does not, joined against the official calendar and the published record, with the one action that moves it forward.</li>
             <li><b>Three datasets, never merged.</b> The published record (approved, evidence-backed, safe to state as fact), the working record (runs, sources, what is happening), and the discovery record (what the scan found, never a fact a person confirmed). An empty export renders an honest empty state, never invented games.</li>
@@ -233,7 +272,7 @@ desc: A $0, no-build pipeline that turns an esports broadcast VOD into an audita
             <li><b>Site search</b> behind a button, <kbd>/</kbd> and <kbd>&#8984;K</kbd>, indexing games, teams, heroes, maps and the product&rsquo;s own pages straight from the export — no service, no index file to rebuild. Fuzzy, because &ldquo;qadsia&rdquo; and &ldquo;midseson&rdquo; are what people type.</li>
             <li><b>An in-browser calibration wizard</b> — the one operator tool that works fully on the published copy.</li>
             <li><b>A Windows application build</b>, and a reproducibility gate that checks template directories, marker assets, the database milestone, evidence paths and page wiring before anything ships.</li>
-            <li><b>107 Python test modules</b>, all runnable offline with no network and no VOD.</li>
+            <li><b>131 Python test modules</b>, all runnable offline with no network and no VOD, plus browser tests over the public pages.</li>
           </ul>
         </div>
       </article>
@@ -298,7 +337,9 @@ desc: A $0, no-build pipeline that turns an esports broadcast VOD into an audita
             <div class="iteration"><p class="when">Then</p><p class="what"><b>Held-out validation and the leave-one-hero-out test.</b> Removing a hero from a package and checking that its portraits read <i>UNKNOWN</i> rather than as somebody else — the test that found the juno/kiriko confusion.</p></div>
             <div class="iteration"><p class="when">Then</p><p class="what"><b>The review gate.</b> Four separate lists — matches, runs, sources and tournaments — collapsed into one games list and one review screen, because they were four views of the same thing.</p></div>
             <div class="iteration"><p class="when">Then</p><p class="what"><b>The site fills itself.</b> The finder always scanned official channels, but its snapshot rendered only on the operator&rsquo;s machine — so the live site showed whatever a human last pushed while dozens of real broadcasts sat in a committed file.</p></div>
-            <div class="iteration"><p class="when">Latest</p><p class="what"><b>Hero art that shows the hero</b>, and the surface overhaul around it — portraits that are readable at the 28–40&nbsp;px the comp strips actually render them at.</p></div>
+            <div class="iteration"><p class="when">Then</p><p class="what"><b>Hero art that shows the hero</b>, and the surface overhaul around it — portraits that are readable at the 28–40&nbsp;px the comp strips actually render them at.</p></div>
+            <div class="iteration"><p class="when">Then</p><p class="what"><b>The community&rsquo;s record, beside the tracker&rsquo;s own.</b> The full community spreadsheet imported as a separate, labelled layer, which turned one verified map into a whole season of comps, bans and results.</p></div>
+            <div class="iteration"><p class="when">Latest</p><p class="what"><b>StatSparrOW.</b> A new name, a mint sparrow and an electric-blue site built for fans first: the Meta page, S tier cards cut out of their own art, Ranked rates beside OWCS ones, player POVs, and motion that is off by default so the site stays fast on modest machines.</p></div>
           </div>
         </div>
       </article>
@@ -318,13 +359,14 @@ desc: A $0, no-build pipeline that turns an esports broadcast VOD into an audita
         <div class="chapter__label"><span class="n">09</span><h2>Where to find it</h2></div>
         <div class="chapter__body prose">
           <p>
-            The live site renders the production dataset, not a demo fixture — the demo
-            lives under test fixtures and no page can load it. Start on <i>Review</i>:
-            the best screen in the product, and the one that explains the rest.
+            The live site renders the production dataset, not a demo fixture &mdash; the
+            demo lives under test fixtures and no page can load it. Start on
+            <i>Meta</i> for what is winning this week, then open any hero for who
+            plays it best and what it is strong against.
           </p>
           <div class="btn-row mt-3">
-            <a class="btn btn--primary" href="https://cvree.github.io/OWCSComp.Tracker/" rel="noopener">Open the live site <span class="arrow" aria-hidden="true">&rarr;</span></a>
-            <a class="btn" href="https://github.com/cvree/OWCSComp.Tracker" rel="noopener">Source on GitHub <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn--primary" href="https://cvree.github.io/StatSparrOW/" rel="noopener">Open the live site <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            <a class="btn" href="https://github.com/cvree/StatSparrOW" rel="noopener">Source on GitHub <span class="arrow" aria-hidden="true">&rarr;</span></a>
           </div>
         </div>
       </article>
