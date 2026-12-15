@@ -818,19 +818,6 @@ figure.shot + figure.shot{ margin-top:1.5rem; }
 .jour-key .k-edu{ color:var(--accent); }
 .jour-key .k-work{ color:var(--text); }
 
-/* --- research card -------------------------------------------------------- */
-
-.research{
-  border:1px solid var(--line); border-radius:var(--radius);
-  padding:clamp(1.4rem,3vw,2.4rem);
-  background:color-mix(in srgb, var(--accent) 5%, transparent);
-}
-.research__stat{
-  font-family:var(--display); font-size:clamp(2.6rem,1.6rem+3.6vw,4.4rem);
-  line-height:1; letter-spacing:-.02em; color:var(--accent);
-}
-.research__grid{ display:grid; gap:clamp(1.2rem,3vw,2.4rem); grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); margin-top:1.5rem; }
-
 /* --- contact -------------------------------------------------------------- */
 
 .contact-list{ display:grid; gap:1px; background:var(--ink); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; }
@@ -1137,8 +1124,6 @@ html[data-motion="off"] [data-motion]{ opacity:1 !important; transform:none !imp
 
   .cv__sec > p{ font-size:7.9pt; line-height:1.3; }
 
-  .research{ border:.5pt solid #999; background:none; padding:8pt; break-inside:avoid; }
-  .research__stat{ color:#000; font-size:22pt; }
 
   .chip{ border-color:#666; color:#333; }
   h1,h2,h3{ break-after:avoid; }

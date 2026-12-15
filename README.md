@@ -23,7 +23,7 @@ phlebotomy-exam-prep.html   │ six case studies, one per flagship product
 manifester.html             │
 owcs-comp-tracker.html      │
 paper-animator.html         ┘
-experience.html             Roles, education, certifications, research
+experience.html             Roles, education, certifications
 about.html                  How I work, and what I want a screen to feel like
 resume.html                 The document — one chronological journey on
                             screen, a two-page record on paper
@@ -104,9 +104,9 @@ scrolls: Health Science student, NREMT-certified EMT, product builder, esports
 leader. It does that with the positioning line, an eight-cell credibility strip
 (EMT field experience, phlebotomy training in progress, the CSUCI Esports Club
 presidency, competitive play, the health science degree, the mathematics and
-science associate, the Alzheimer's research, and health informatics), and two
+science associate, and health informatics), and two
 unmissable actions: **Explore the work** — which is a place further down the
-same page rather than a second document — and **View / download résumé**.
+same page rather than a second document — and **Résumé (PDF)**.
 
 **Six case studies, not repository cards.** Each one opens on the most
 compelling real interaction from that product's latest working iteration, then
@@ -125,6 +125,8 @@ timeline collapses to one plain list in the same order, and the type is re-set i
 points. Browser → Print → *Save as PDF* produces a clean two-page résumé with no
 separate PDF to keep in sync. The six products are deliberately not on it: they
 are named once in the summary, with the URL that has the case studies.
+Every résumé link on the site opens `assets/Connor-Eppolito-Resume.pdf`;
+after editing `pages/resume.html`, rebuild it with `node tools/build_resume_pdf.mjs`.
 
 ## The versions
 

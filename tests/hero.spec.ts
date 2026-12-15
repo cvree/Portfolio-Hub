@@ -36,7 +36,6 @@ const OPEN_FACTS = [
   'NREMT',
   'CPT',
   'President',
-  '105',
 ];
 
 async function ready(page: Page) {
@@ -171,7 +170,7 @@ test.describe('the first viewport', () => {
       }
 
       /* Both actions, above the fold, at full size. */
-      for (const name of [/explore the work/i, /view résumé/i]) {
+      for (const name of [/explore the work/i, /résumé \(pdf\)/i]) {
         const link = page.getByRole('link', { name });
         const box = (await link.boundingBox())!;
         expect(box.y + box.height).toBeLessThanOrEqual(h);
