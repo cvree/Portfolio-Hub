@@ -52,9 +52,11 @@ test.describe('with JavaScript disabled', () => {
 
   test('the résumé and contact routes work', async ({ page }) => {
     await page.goto('index.html');
-    await page.getByRole('link', { name: /view résumé/i }).click();
-    await expect(page).toHaveURL(/resume\.html$/);
-    await expect(page.locator('h1')).toContainText('Connor Eppolito');
+    const link = page.getByRole('link', { name: /résumé \(pdf\)/i });
+    await expect(link).toHaveAttribute('href', 'assets/Connor-Eppolito-Resume.pdf');
+    const res = await page.request.get('assets/Connor-Eppolito-Resume.pdf');
+    expect(res.ok()).toBe(true);
+    expect((await res.body()).subarray(0, 5).toString()).toBe('%PDF-');
   });
 });
 

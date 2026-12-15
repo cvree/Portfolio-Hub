@@ -37,7 +37,7 @@ test.describe('the printed résumé', () => {
     await page.goto('resume.html', { waitUntil: 'load' });
     await page.emulateMedia({ media: 'print' });
     await expect(page.locator('h1')).toBeVisible();
-    for (const text of ['Professional summary', 'Experience & education', 'Certifications', 'Research', 'Skills']) {
+    for (const text of ['Professional summary', 'Experience & education', 'Certifications', 'Skills']) {
       await expect(page.getByRole('heading', { name: text })).toBeVisible();
     }
     await expect(page.getByText('Expected Dec 2026')).toBeVisible();
