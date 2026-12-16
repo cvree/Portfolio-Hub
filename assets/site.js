@@ -686,6 +686,27 @@
     if (mq && mq.addEventListener) mq.addEventListener("change", ask);
   }
 
+  /* The top bar firms up once the page has scrolled, and on the home page the
+     Projects link is lit while the projects are on screen. */
+  function topbar() {
+    var bar = document.querySelector(".masthead");
+    if (!bar) return;
+    var on = null;
+    function check() {
+      var now = (window.scrollY || window.pageYOffset || 0) > 8;
+      if (now !== on) { on = now; bar.classList.toggle("is-scrolled", now); }
+    }
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+
+    var work = document.getElementById("work");
+    var link = bar.querySelector('.nav--desk a[href$="#work"]');
+    if (!work || !link || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver(function (entries) {
+      link.classList.toggle("is-here", entries[0].isIntersecting);
+    }, { rootMargin: "-40% 0px -40% 0px" }).observe(work);
+  }
+
   /* The at-a-glance card tilts toward a mouse pointer and a soft light follows
      it. Mouse and trackpad only; the card springs back when the pointer leaves. */
   function glance() {
@@ -740,6 +761,7 @@
       shelf();
       demos();
       space();
+      topbar();
       glance();
     } catch (err) {
       /* A failure in any of the above must never leave content hidden. */
