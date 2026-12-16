@@ -149,7 +149,10 @@ test.describe('the space background and the card', () => {
     await expect(earth).toHaveCount(1);
     expect(await earth.evaluate((e: HTMLImageElement) => e.complete && e.naturalWidth > 0)).toBe(true);
     const before = await earth.evaluate((e) => getComputedStyle(e).transform);
-    await page.mouse.wheel(0, 1600);
+    /* scrollTo rather than a wheel: WebKit's driver does not always route a
+       synthetic wheel over the sticky masthead to the document. */
+    await page.evaluate(() => window.scrollTo(0, 1600));
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(1000);
     await expect.poll(() => earth.evaluate((e) => getComputedStyle(e).transform)).not.toBe(before);
     const dim = await page.locator('[data-space-dim]').evaluate((e) => Number(getComputedStyle(e).opacity));
     expect(dim).toBeGreaterThan(0.5);
@@ -180,7 +183,8 @@ test.describe('the space background and the card', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('index.html', { waitUntil: 'load' });
-    await page.mouse.wheel(0, 1600);
+    await page.evaluate(() => window.scrollTo(0, 1600));
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(1000);
     await page.waitForTimeout(600);
     expect(await page.locator('[data-space-earth]').evaluate((e) => getComputedStyle(e).transform)).toBe('none');
     const dim = await page.locator('[data-space-dim]').evaluate((e) => Number(getComputedStyle(e).opacity));
