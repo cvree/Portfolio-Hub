@@ -40,7 +40,7 @@ SITE = "https://cvree.github.io/Portfolio-Hub/"
 # Experience included — is at the foot of every page.
 NAV = [
     ("work", "Projects", "index.html#work"),
-    ("resume", "Résumé", "resume.html"),
+    ("resume", "Résumé", "assets/Connor-Eppolito-Resume.pdf"),
     ("contact", "Contact", "contact.html"),
 ]
 
