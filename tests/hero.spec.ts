@@ -1,20 +1,11 @@
 import { test, expect, Page } from '@playwright/test';
 
-/* THE PROJECTION.
+/* THE HERO.
    ---------------------------------------------------------------------------
-   The hero is one object and no controls. That is the change this suite is
-   written against: what stood here before was a monogram with a three-position
-   tab set under it, and two thirds of that panel's content was only reachable
-   by pressing something. Every fact it held is now open, in the strip below
-   the hero, with nothing to press.
-
-   So the assertions divide in two. The first half is what a hero owes a
-   visitor and owes it in every state — pointer, touch, keyboard, reduced
-   motion and no JavaScript. The second half is the promise that the
-   simplification actually happened and cannot quietly come back: no tab set,
-   no second switch in the masthead, no fact behind an interaction, and one
-   object that says nothing at all so that nobody who ignores it loses
-   anything. */
+   The hero is the name, a short summary, two actions and a static
+   at-a-glance panel. No WebGL, no 3D object, no continuous animation. The
+   assertions below hold it to that, in every state: pointer, touch, reduced
+   motion and no JavaScript. */
 
 /* Everything below the fold is a promise the first viewport already made. */
 const FIRST_VIEWPORT = [
@@ -22,11 +13,8 @@ const FIRST_VIEWPORT = [
   'Connor',
   'Eppolito',
   'Camarillo, California',
-  'December 2026',
-  'NREMT-Certified EMT',
+  'NREMT-certified EMT',
   'Health Science',
-  'Product Builder',
-  'CSUCI Esports President',
 ];
 
 /* The three domains are gone as a control. These are the facts their panels
@@ -40,58 +28,21 @@ const OPEN_FACTS = [
 
 async function ready(page: Page) {
   await page.evaluate(() => document.fonts.ready);
-  await expect(page.locator('.sig.is-settled')).toHaveCount(1, { timeout: 10000 });
 }
 
-const cssVar = (page: Page, prop: string) =>
-  page.locator('.holo').evaluate((e, p) => getComputedStyle(e).getPropertyValue(p).trim(), prop);
-
-/* --- 1. no JavaScript ------------------------------------------------------
-   The projection stands, turns, scans and catches the light — all of that is
-   keyframes. Not a placeholder, not a fallback: the design. */
+/* --- 1. no JavaScript ------------------------------------------------------ */
 
 test.describe('with JavaScript disabled', () => {
   test.use({ javaScriptEnabled: false });
 
-  test('the projection is a whole object, with every layer on it', async ({ page }) => {
+  test('the at-a-glance panel is plain text, readable with no script', async ({ page }) => {
     await page.goto('index.html');
-
-    /* Eighteen depth slices, all referencing the one path, plus the film, the
-       two chromatic ghosts and the scan bar. */
-    await expect(page.locator('.holo__slice')).toHaveCount(18);
-    await expect(page.locator('.holo__slice use')).toHaveCount(18);
-    const targets = await page.$$eval('.holo__slice use', (us) =>
-      us.map((u) => u.getAttribute('href'))
-    );
-    expect(new Set(targets)).toEqual(new Set(['#ghm']));
-
-    for (const sel of ['.holo__film', '.holo__scan', '.holo__ghost--c', '.holo__ghost--m']) {
-      await expect(page.locator(sel)).toHaveCount(1);
-      const clip = await page.locator(sel).evaluate((e) => getComputedStyle(e).clipPath);
-      expect(clip, `${sel} must be cut to the silhouette`).toContain('ghm-clip');
+    const panel = page.locator('.sig__glance');
+    await expect(panel).toBeVisible();
+    const text = (await panel.innerText()).replace(/\s+/g, ' ');
+    for (const fact of ['NREMT-Certified EMT', 'B.S. Health Science', 'President, CSUCI Esports Club', 'December 2026']) {
+      expect(text).toContain(fact);
     }
-    await expect(page.locator('.holo__ring')).toHaveCount(3);
-
-    /* And it is a volume rather than a stack of identical stickers: the slices
-       run a hue ramp and step back along Z. */
-    const depth = await page.$$eval('.holo__slice', (els) =>
-      els.map((e) => {
-        const m = new DOMMatrixReadOnly(getComputedStyle(e).transform);
-        return { z: m.m43, fill: getComputedStyle(e).fill };
-      })
-    );
-    expect(depth.every((d) => d.z < 0)).toBe(true);
-    expect(Math.min(...depth.map((d) => d.z))).toBeLessThan(-30);
-    expect(new Set(depth.map((d) => d.fill)).size).toBe(18);
-  });
-
-  test('the object is on screen at a size that reads, and is actually painted', async ({ page }) => {
-    await page.goto('index.html');
-    const box = (await page.locator('.holo').boundingBox())!;
-    expect(box.width).toBeGreaterThan(280);
-    expect(box.height).toBeGreaterThan(280);
-    const painted = await page.locator('.holo').screenshot();
-    expect(painted.byteLength).toBeGreaterThan(4000);
   });
 
   test('no control is on screen that could not work', async ({ page }) => {
@@ -107,7 +58,7 @@ test.describe('with JavaScript disabled', () => {
   test('the name and both actions are readable without any animation', async ({ page }) => {
     await page.goto('index.html');
     await expect(page.locator('h1')).toContainText('Connor');
-    for (const sel of ['.sig__title', '.sig__creed', '.sig__stance', '.sig__actions']) {
+    for (const sel of ['.sig__title', '.sig__creed', '.sig__lede', '.sig__actions', '.sig__glance']) {
       const o = await page.locator(sel).evaluate((e) => Number(getComputedStyle(e).opacity));
       expect(o, `${sel} must be legible with no script`).toBeGreaterThan(0.99);
     }
@@ -191,10 +142,13 @@ test.describe('the first viewport', () => {
     expect(early).toEqual([]);
   });
 
-  test('the hero holds no raster image of any kind — it is geometry', async ({ page }) => {
+  test('the hero holds no image, canvas, video or 3D scene', async ({ page }) => {
     await page.goto('index.html', { waitUntil: 'load' });
-    expect(await page.locator('.sig img').count()).toBe(0);
-    expect(await page.locator('.sig svg').count()).toBeGreaterThanOrEqual(18);
+    expect(await page.locator('.sig img, .sig canvas, .sig video, .sig svg').count()).toBe(0);
+    const threeD = await page.$$eval('.sig, .sig *', (els) =>
+      els.filter((e) => getComputedStyle(e).transformStyle === 'preserve-3d' || getComputedStyle(e).perspective !== 'none').length
+    );
+    expect(threeD).toBe(0);
   });
 });
 
@@ -246,113 +200,10 @@ test.describe('what the hero no longer asks of anybody', () => {
   });
 });
 
-/* --- 4. the object answers a hand, and changes nothing when it does -------- */
-
-test.describe('turning the projection', () => {
-  test.beforeEach(async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('index.html', { waitUntil: 'load' });
-    await ready(page);
-    await expect(page.locator('.holo.is-live')).toHaveCount(1, { timeout: 15000 });
-  });
-
-  test('the pointer leads the tilt', async ({ page }) => {
-    await page.mouse.move(300, 700);
-    await expect.poll(() => cssVar(page, '--tilt'), { timeout: 4000 }).not.toBe('');
-    const left = Number(await cssVar(page, '--tilt'));
-    await page.mouse.move(1300, 200);
-    await expect
-      .poll(async () => Number(await cssVar(page, '--tilt')), { timeout: 4000 })
-      .toBeGreaterThan(left + 0.3);
-  });
-
-  test('a drag throws it, and it comes back to rest rather than spinning forever', async ({ page }) => {
-    const box = (await page.locator('.holo').boundingBox())!;
-    const cx = box.x + box.width / 2;
-    const cy = box.y + box.height / 2;
-
-    await page.mouse.move(cx, cy);
-    await page.mouse.down();
-    await page.mouse.move(cx + 260, cy, { steps: 12 });
-    await expect(page.locator('.holo.is-held')).toHaveCount(1);
-    const thrown = parseFloat(await cssVar(page, '--spin'));
-    expect(Math.abs(thrown)).toBeGreaterThan(20);
-
-    await page.mouse.up();
-    await expect(page.locator('.holo.is-held')).toHaveCount(0);
-
-    /* Inertia, and then rest: the angle stops changing on its own. Polled
-       rather than timed, because how long the coast takes is a number of
-       frames and a CI machine with no GPU does not produce them at the rate a
-       laptop does. */
-    await expect
-      .poll(async () => {
-        const a = parseFloat(await cssVar(page, '--spin'));
-        await page.waitForTimeout(400);
-        return Math.abs(parseFloat(await cssVar(page, '--spin')) - a);
-      }, { timeout: 30000 })
-      .toBeLessThan(0.5);
-  });
-
-  test('turning it changes nothing else — no URL, no history, no page state', async ({ page }) => {
-    const before = page.url();
-    const len = await page.evaluate(() => history.length);
-    const box = (await page.locator('.holo').boundingBox())!;
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-    await page.mouse.down();
-    await page.mouse.move(box.x + box.width / 2 + 200, box.y + box.height / 2 + 80, { steps: 8 });
-    await page.mouse.up();
-    expect(page.url()).toBe(before);
-    expect(await page.evaluate(() => history.length)).toBe(len);
-  });
-
-  test('it never widens or lengthens the document, however hard it is turned', async ({ page }) => {
-    const before = await page.evaluate(() => [
-      document.documentElement.scrollHeight,
-      document.documentElement.scrollWidth,
-    ]);
-    const box = (await page.locator('.holo').boundingBox())!;
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-    await page.mouse.down();
-    await page.mouse.move(box.x + 4000, box.y + 4000, { steps: 8 });
-    await page.mouse.up();
-    await page.waitForTimeout(400);
-    const after = await page.evaluate(() => [
-      document.documentElement.scrollHeight,
-      document.documentElement.scrollWidth,
-    ]);
-    expect(after[1]).toBe(before[1]);
-    /* A drag that far scrolls the page, and the captures further down decode
-       as they arrive; their intrinsic sizes can round a pixel differently from
-       their attributes. Anything the projection did would be far larger. */
-    expect(Math.abs(after[0] - before[0])).toBeLessThanOrEqual(2);
-  });
-
-  test('it is decorative, and says nothing to a screen reader', async ({ page }) => {
-    await expect(page.locator('.sig__stage')).toHaveAttribute('aria-hidden', 'true');
-    expect(await page.locator('.sig__stage [tabindex]:not([tabindex="-1"])').count()).toBe(0);
-    expect(await page.locator('.sig__stage a, .sig__stage button').count()).toBe(0);
-  });
-});
-
 /* --- 5. touch and the coarse pointer -------------------------------------- */
 
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
-
-  test('the projection never takes the scroll away from the page', async ({ page }) => {
-    await page.goto('index.html', { waitUntil: 'load' });
-    await ready(page);
-    /* It sits behind the copy as a field, so it cannot be the target of a
-       thumb that was aiming at a word. */
-    const events = await page.locator('.sig__stage').evaluate((e) => getComputedStyle(e).pointerEvents);
-    expect(events).toBe('none');
-
-    const before = await page.evaluate(() => window.scrollY);
-    await page.evaluate(() => window.scrollTo(0, 600));
-    await page.waitForTimeout(300);
-    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(before);
-  });
 
   test('the media stage is never pinned, and every scene sits with its copy', async ({ page }) => {
     await page.goto('index.html', { waitUntil: 'load' });
@@ -393,8 +244,7 @@ test.describe('the six rooms', () => {
   test('the rail reports which room you are in, and how far through', async ({ page }) => {
     /* Six sections, each with its own settling window. Thirty seconds is the
        default for a test that clicks one thing, not for one that walks a whole
-       document while the atmosphere plane is being software-rasterised in
-       every parallel worker. */
+       document. */
     test.setTimeout(120_000);
     for (const [i, slug] of ['spellbomb', 'bellwether', 'phlebotomy', 'manifester', 'owcs', 'paper-animator'].entries()) {
       await page.locator(`#w-${slug}`).scrollIntoViewIfNeeded();
@@ -405,29 +255,6 @@ test.describe('the six rooms', () => {
       const spine = await page.locator('[data-spine]').evaluate((e) => e.style.getPropertyValue('--spine'));
       expect(Number(spine)).toBeCloseTo((i + 1) / 6, 5);
     }
-  });
-
-  test('the room being read retunes the room the page is read in', async ({ page }) => {
-    /* The rail announces the project's own accent through the document, which
-       is the one wire between what you are reading and the atmosphere behind
-       it. Assert the announcement rather than the pixels: the shader is gated,
-       the wire is not. */
-    const ACCENTS = ['#f0a23c', '#7fa6f0', '#17a08f', '#c99189', '#b9e24d', '#ded7c6'];
-    const seen = await page.evaluate(async (ids) => {
-      const out: string[] = [];
-      document.addEventListener('ce:room', (e) => out.push((e as CustomEvent).detail.accent));
-      for (const id of ids) {
-        document.querySelector(id)!.scrollIntoView({ behavior: 'instant', block: 'center' });
-        await new Promise((r) => setTimeout(r, 900));
-      }
-      return out;
-    }, ['#w-bellwether', '#w-manifester', '#w-owcs', '#w-paper-animator']);
-
-    /* Several rooms, several colours, and every one of them a colour the site
-       actually owns. Which colour lands on which frame is the scroll's
-       business, not this test's. */
-    expect(new Set(seen).size).toBeGreaterThanOrEqual(2);
-    for (const hex of seen) expect(ACCENTS).toContain(hex.toLowerCase());
   });
 
   test('no inactive room is ever hidden — these are articles, not tabs', async ({ page }) => {
@@ -519,56 +346,31 @@ test.describe('the six rooms', () => {
 
 /* --- 7. the hard limits ---------------------------------------------------- */
 
-test('the arrival is finite, and the first input ends it', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('index.html', { waitUntil: 'load' });
-  await page.waitForTimeout(120);
-  await page.mouse.move(400, 400);
-  await page.mouse.down();
-  await page.mouse.up();
-  await expect(page.locator('.sig.is-settled')).toHaveCount(1, { timeout: 1500 });
-
-  /* And with nothing touched at all, it still ends on its own. */
-  const p2 = await page.context().newPage();
-  await p2.goto('/index.html', { waitUntil: 'load' });
-  await expect(p2.locator('.sig.is-settled')).toHaveCount(1, { timeout: 5000 });
-  await p2.close();
-});
-
 test('Save-Data gets the whole hero and no module at all', async ({ browser }) => {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await ctx.newPage();
   await page.addInitScript(() => {
     Object.defineProperty(navigator, 'connection', { get: () => ({ saveData: true }) });
   });
-  const asked: string[] = [];
-  page.on('request', (r) => /vendor\//.test(r.url()) && asked.push(r.url()));
+  const scripts: string[] = [];
+  page.on('request', (r) => r.resourceType() === 'script' && scripts.push(r.url()));
   await page.goto('/index.html', { waitUntil: 'load' });
-  await page.waitForTimeout(2600);
-  expect(asked).toEqual([]);
+  await page.waitForTimeout(1500);
+  expect(scripts.map((u) => u.split('/').pop())).toEqual(['site.js']);
   expect(await page.locator('canvas').count()).toBe(0);
-
-  /* And the object is still standing, because nothing about it needed a
-     module in the first place. */
-  await expect(page.locator('.holo__slice')).toHaveCount(18);
-  const box = (await page.locator('.holo').boundingBox())!;
-  expect(box.width).toBeGreaterThan(280);
+  await expect(page.locator('.sig__glance')).toBeVisible();
   await ctx.close();
 });
 
-test('with motion turned off by the site’s own control, the hero still stands', async ({ page }) => {
+test('nothing in the hero is animated after it has painted', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('index.html', { waitUntil: 'load' });
-  await page.locator('.masthead__in > [data-motion-toggle]').click();
-  await expect(page.locator('html')).toHaveAttribute('data-motion', 'off');
   await page.waitForTimeout(600);
-
-  expect(await page.locator('canvas').count()).toBe(0);
-  await expect(page.locator('.holo__slice')).toHaveCount(18);
-  /* The composition is intact; only the movement is gone. */
-  const running = await page.$$eval(
-    '.holo__spin, .holo__scan, .holo__plate, .holo__beam',
-    (els) => els.filter((e) => getComputedStyle(e).animationName !== 'none').length
+  const running = await page.evaluate(() =>
+    document.getAnimations().filter((a) => {
+      const t = (a.effect as KeyframeEffect | null)?.target as Element | null;
+      return a.playState === 'running' && !!t && !!t.closest('.sig');
+    }).length
   );
   expect(running).toBe(0);
 });

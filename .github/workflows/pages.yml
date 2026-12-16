@@ -70,16 +70,6 @@ jobs:
           done
           exit $bad
 
-      - name: The vendor bundles must match their sources
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-
-      - name: Rebuild the vendor bundles and fail on drift
-        run: |
-          npm ci
-          node tools/build_vendor.mjs --check
-
       - name: Every image must declare alt, width and height
         run: |
           python3 - <<'PY'

@@ -4,26 +4,17 @@
    Enhancement only. Everything on every page is complete, readable, navigable
    and linkable with this file absent, blocked, or thrown out by an error.
 
-   Eight small jobs:
+   Small jobs, all in this one file, with no WebGL, no canvas and no
+   continuous animation:
      1. reveal-on-scroll for anything carrying [data-rise], [data-motion] or
         [data-scene]
-     2. a hairline reading-progress bar
-     3. closing the mobile menu on Escape, on outside click, and on navigation
-     4. the global Motion On/Off control — the one switch in the masthead
-     5. the Projects rail: which room you are in, how far through, and
-        what colour the room the whole page is read in should be
-     6. the glide: an eased, interruptible scroll for same-page links, and the
-        composed arrival for a URL that turns up carrying a fragment
-     7. the contact card, which turns over
-     8. the three lazy layers, and far more often the decision not to load them,
-        and telling the atmosphere where on the screen the words currently are
-
-   Jobs 1-7 are the site, and every one of them is small enough to live in the
-   critical file. The hero's whole arrival choreography is CSS — this file only
-   ends it when you touch something. Job 8 is an escalation that happens only
-   after the useful page has painted, and only when the device, Save-Data and
-   the visitor's own motion preference all say yes. No lazy module is ever
-   required for a page to be complete.
+     2. closing the mobile menu on Escape, on outside click, and on navigation
+     3. the Reduce motion control in the masthead
+     4. the Projects rail: which project you are in, and how far through
+     5. the glide: an eased, interruptible scroll for same-page links
+     6. the contact card, which turns over
+     7. the shelf filter
+     8. the project recordings, which play only while on screen
 
    Nothing here holds the scroll against you, and nothing here plays sound. The
    one thing that moves the page on its own is job 6; it runs only because a
@@ -34,14 +25,6 @@
   "use strict";
 
   var root = document.documentElement;
-
-  /* Where this file lives, so a dynamic import resolves against the script
-     rather than against the document that happens to have loaded it. */
-  var HERE = (function () {
-    var self = document.currentScript;
-    var src = self && self.src ? self.src : "";
-    return src ? src.replace(/[^/]*$/, "") : "assets/";
-  })();
 
   /* --- the reduced-motion contract ---------------------------------------- */
 
@@ -107,39 +90,6 @@
     }
   }
 
-  /* --- 2. reading progress ------------------------------------------------- */
-
-  /* The reading-progress bar is the site's own signal, drawn as you read it:
-     one continuous ECG across the top of the document, complete exactly when
-     the document is. It only ever reports — it never steers. */
-  function progress() {
-    var bar = document.querySelector("[data-progress]");
-    if (!bar || still()) return;
-
-    var ticking = false;
-
-    function draw() {
-      var doc = document.documentElement;
-      var span = doc.scrollHeight - window.innerHeight;
-      var pct = span > 40 ? (doc.scrollTop || document.body.scrollTop) / span : 0;
-      pct = Math.max(0, Math.min(1, pct));
-      bar.style.setProperty("--read", pct * 100 + "%");
-      ticking = false;
-    }
-
-    window.addEventListener(
-      "scroll",
-      function () {
-        if (ticking) return;
-        ticking = true;
-        window.requestAnimationFrame(draw);
-      },
-      { passive: true }
-    );
-    window.addEventListener("resize", draw, { passive: true });
-    draw();
-  }
-
   /* --- 3. the mobile menu -------------------------------------------------- */
 
   /* The menu is a <details> element, so it already opens and closes with this
@@ -172,44 +122,6 @@
       var a = ev.target.closest ? ev.target.closest("a") : null;
       if (a) close();
     });
-  }
-
-  /* --- 3b. arrival, and the right to interrupt it ------------------------- */
-
-  /* The hero's whole entrance is CSS keyframes: it starts at first paint, it
-     costs the main thread nothing, and it is finished inside about a second
-     and a half. This function does exactly one thing — it ends the sequence
-     the moment the visitor does anything at all, because nobody should have to
-     wait out a piece of choreography to read a name. Adding .is-settled drops
-     every animation and leaves the composed final frame, which is the frame
-     the page was designed around anyway. */
-  function arrival() {
-    var scene = document.querySelector("[data-signal]");
-    if (!scene) return;
-
-    var done = false;
-    function settle() {
-      if (done) return;
-      done = true;
-      scene.classList.add("is-settled");
-      window.removeEventListener("pointerdown", settle, true);
-      window.removeEventListener("keydown", settle, true);
-      window.removeEventListener("wheel", settle, true);
-      window.removeEventListener("touchstart", settle, true);
-      window.removeEventListener("scroll", settle, true);
-    }
-
-    if (still()) {
-      settle();
-      return;
-    }
-
-    window.setTimeout(settle, 2400);
-    window.addEventListener("pointerdown", settle, true);
-    window.addEventListener("keydown", settle, true);
-    window.addEventListener("wheel", settle, { capture: true, passive: true });
-    window.addEventListener("touchstart", settle, { capture: true, passive: true });
-    window.addEventListener("scroll", settle, { capture: true, passive: true });
   }
 
   /* --- 3d. the Projects rail ------------------------------------------------
@@ -247,20 +159,6 @@
       var room = host.querySelector('[data-wk="' + name + '"]');
       if (room) {
         host.setAttribute("data-accent", room.getAttribute("data-accent") || "");
-        /* And the room the whole page is read in follows what you are reading.
-           The colour is taken from the room's own computed accent rather than
-           from a second list of hex values kept in step by hand, and it goes
-           out through the document so the shader can answer without either
-           side knowing the other is there. */
-        var hue = getComputedStyle(room).getPropertyValue("--accent");
-        if (hue) {
-          document.dispatchEvent(new CustomEvent("ce:room", {
-            detail: {
-              accent: hue.trim(),
-              optics: { interference: 0.8 + (n % 3) * 0.35, refraction: 0.78 + (n % 4) * 0.2 }
-            }
-          }));
-        }
       }
       if (counter) counter.textContent = n < 10 ? "0" + n : String(n);
       if (spine) spine.style.setProperty("--spine", rooms.length ? n / rooms.length : 0);
@@ -569,13 +467,8 @@
 
   /* --- 4. the motion control ----------------------------------------------- */
 
-  /* Two things on this site move for longer than five seconds — the atmosphere
-     plane and the projection in the hero — and this is the switch that stops
-     both. It is a real button with a real pressed state, it is reachable from
-     the keyboard, it is the same control on every page, and since the sound
-     control was removed it is the only one in the masthead. */
-  var cinema = { atmos: null, pulse: null, holo: null };
-
+  /* The one switch in the masthead. It stops the reveal-on-scroll and the
+     project recordings; nothing else on the site moves continuously. */
   function motionControls() {
     var btns = document.querySelectorAll("[data-motion-toggle]");
     if (!btns.length) return;
@@ -592,295 +485,12 @@
         if (window.localStorage) localStorage.setItem(STORE, off ? "off" : "auto");
       } catch (e) {}
       paint();
-      if (off) {
-        teardown();
-        revealAll();
-      } else {
-        cinematics();
-      }
+      if (off) revealAll();
     }
 
     for (var i = 0; i < btns.length; i++) btns[i].addEventListener("click", toggle);
     paint();
   }
-
-  function teardown() {
-    if (cinema.atmos && cinema.atmos.destroy) cinema.atmos.destroy();
-    if (cinema.pulse && cinema.pulse.destroy) cinema.pulse.destroy();
-    if (cinema.holo && cinema.holo.destroy) cinema.holo.destroy();
-    readingMask(null);
-    cinema.atmos = null;
-    cinema.pulse = null;
-    cinema.holo = null;
-    var c = document.querySelector("[data-atmos-slot] canvas");
-    if (c && c.parentNode) c.parentNode.removeChild(c);
-  }
-
-  /* --- 5. the cinematic layer ---------------------------------------------- */
-
-  function saveData() {
-    var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-    return !!(c && c.saveData);
-  }
-
-  function webglOK() {
-    try {
-      var c = document.createElement("canvas");
-      return !!(window.WebGLRenderingContext && (c.getContext("webgl") || c.getContext("experimental-webgl")));
-    } catch (e) {
-      return false;
-    }
-  }
-
-  /* Every gate, in one place, so what does and does not get a shader is a
-     matter of record rather than of guesswork.
-
-     These are deliberately looser than they were. The plane used to require a
-     fine pointer, a viewport of at least 1000 px, and a browser that reports
-     `deviceMemory` at 4 GB or more — which withheld it from every phone, every
-     tablet, and from Safari on any machine at all, because Safari does not
-     implement `deviceMemory`. That is most of the visitors to this site, and
-     what they were being protected from was two radial gradients' worth of GPU
-     work: the module renders at device pixel ratio 1 below 900 px, stops when
-     the tab is behind something, and is one triangle either way.
-
-     So the gates that remain are the ones that mean something. Reduced motion
-     and Save-Data are somebody telling you not to. No WebGL is the browser
-     telling you it cannot. A browser that *does* report its memory and reports
-     less than 4 GB is a device telling you it is small, and that answer is
-     still honoured — what is no longer honoured is silence, because silence
-     from Safari is not a small device. */
-  function mayRenderShader() {
-    var mem = navigator.deviceMemory;
-    return (
-      !still() &&
-      window.innerWidth >= 360 &&
-      (typeof mem !== "number" || mem >= 4) &&
-      !saveData() &&
-      webglOK()
-    );
-  }
-
-  /* The pulse layer is an effect, not a control, so it answers to the effect
-     gates — but only to the two that apply to every device. It runs on a
-     phone, because the part of it that matters most there is the part that
-     needs no pointer at all: the trace across the top of the page answering
-     how hard you are scrolling. The pointer-only features gate themselves
-     inside the module. */
-  function mayPulse() {
-    return !still() && !saveData();
-  }
-
-  /* Same two gates for the hologram driver. It is two kilobytes with no
-     dependency, and the object it drives is already standing, orbiting and
-     scanning before it is asked for — so the only thing this decides is
-     whether the projection answers a hand. */
-  function mayHolo() {
-    return !still() && !saveData();
-  }
-
-  function cinematics() {
-    /* THE PULSE. Every page, not just the home page — that is the whole point
-       of it. Roughly two kilobytes, no dependency, and it writes three custom
-       properties onto <html> and then gets out of the way. */
-    if (mayPulse() && !cinema.pulse) {
-      import(HERE + "vendor/pulse.js")
-        .then(function (m) {
-          if (still() || !mayPulse()) return;
-          cinema.pulse = m.mount(document.documentElement);
-        })
-        .catch(function () {
-          /* Every page is already the composition it was designed to be. */
-        });
-    }
-
-    /* THE HOLOGRAM. Only where there is one to drive, which is the home page. */
-    var holoHost = document.querySelector("[data-holo]");
-    if (holoHost && mayHolo() && !cinema.holo) {
-      import(HERE + "vendor/holo.js")
-        .then(function (m) {
-          if (still() || !mayHolo()) return;
-          cinema.holo = m.mount(holoHost);
-        })
-        .catch(function () {
-          /* The projection stands, orbits and scans on keyframes alone. */
-        });
-    }
-
-    /* THE ATMOSPHERE. The fixed plane every page already carries, for the
-       whole scroll rather than for one screenful behind one hero. */
-    if (mayRenderShader() && !cinema.atmos) {
-      var slot = document.querySelector("[data-atmos-slot]");
-      if (!slot) return;
-      import(HERE + "vendor/atmosphere.js")
-        .then(function (m) {
-          if (still() || !mayRenderShader()) return;
-          var canvas = document.createElement("canvas");
-          canvas.className = "atmos__canvas";
-          canvas.setAttribute("aria-hidden", "true");
-          /* Decorative, never focusable, never above the content it sits behind. */
-          slot.appendChild(canvas);
-          cinema.atmos = m.mount(canvas, {
-            /* The plane is the same on every page. What is not the same is how
-               loud it may be over the top of one: a page built around a hero
-               can carry the loud version for a screenful, and a page that opens
-               on a paragraph cannot. */
-            lift: document.querySelector("[data-signal]") ? 2.0 : 1,
-            onLost: function () {
-              cinema.atmos = null;
-              readingMask(null);
-              if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
-            }
-          });
-          readingMask(cinema.atmos);
-        })
-        .catch(function () {});
-    }
-  }
-
-  /* --- 5b. where the words are --------------------------------------------- */
-
-  /* The plane draws light, the page is read over the top of it, and until now
-     neither of those two facts knew about the other. This is the wire between
-     them, and it runs in this direction on purpose: the module measures
-     nothing and this file names nothing the module has to understand. All that
-     crosses is a run of rectangles in the plane's own coordinates.
-
-     They are the LINES, not the elements. A block element is as wide as
-     whatever contains it however narrow its ink is, so measuring boxes would
-     have reported the tag strip at the top of a case study as full-bleed text
-     and dimmed the plane clean across the frame for four short chips. A range
-     over the element's contents gives back one rectangle per line actually
-     laid out, which is the same thing a reader sees, and it costs a layout
-     read the scroll handler was going to force anyway.
-
-     Nothing here is a constant somebody has to keep in step with the
-     stylesheet by hand — no shell width, no measure, no breakpoint. That
-     matters most on the page it is least obvious on: the home hero puts its
-     words down the left, so that is what gets covered, and the projection in
-     the empty half keeps the plane at full strength behind it. */
-  var READS = "p, li, dd, dt, h1, h2, h3, h4, blockquote, figcaption, td, th";
-  var readIO = null;
-  var onScreen = [];
-  var readPlane = null;
-  var queued = false;
-
-  function readingMask(plane) {
-    if (readIO) {
-      readIO.disconnect();
-      readIO = null;
-      onScreen = [];
-      readPlane = null;
-      window.removeEventListener("scroll", queueRead);
-      window.removeEventListener("resize", queueRead);
-    }
-    if (!plane || !plane.read || !("IntersectionObserver" in window)) return;
-
-    var main = document.getElementById("main") || document.body;
-    var text = main.querySelectorAll(READS);
-    if (!text.length) return;
-
-    readIO = new IntersectionObserver(function (entries) {
-      for (var i = 0; i < entries.length; i++) {
-        var el = entries[i].target;
-        var at = onScreen.indexOf(el);
-        if (entries[i].isIntersecting) {
-          if (at < 0) onScreen.push(el);
-        } else if (at >= 0) {
-          onScreen.splice(at, 1);
-        }
-      }
-      measureRead(plane);
-    });
-    for (var i = 0; i < text.length; i++) readIO.observe(text[i]);
-
-    readPlane = plane;
-    readAt = -1;
-    window.addEventListener("scroll", queueRead, { passive: true });
-    window.addEventListener("resize", queueRead, { passive: true });
-    measureRead(plane);
-  }
-
-  /* One measurement per frame at most, and none at all while nothing moves.
-     Measuring is the single most expensive thing this file does during a
-     scroll — a range over every line of text on screen, which forces layout —
-     so it is also the thing most worth not doing. A frame that arrives at the
-     same scroll position and the same viewport as the last one has nothing new
-     to say, and inside a smooth scroll's deceleration that is most of them. */
-  var readAt = -1;
-  var readW = -1;
-  var readH = -1;
-
-  function queueRead() {
-    if (queued || !readPlane) return;
-    queued = true;
-    requestAnimationFrame(function () {
-      queued = false;
-      if (!readPlane) return;
-      var y = window.pageYOffset || root.scrollTop;
-      if (y === readAt && window.innerWidth === readW && window.innerHeight === readH) return;
-      readAt = y;
-      readW = window.innerWidth;
-      readH = window.innerHeight;
-      measureRead(readPlane);
-    });
-  }
-
-  /* One buffer, filled and refilled. Two hundred and fifty-six lines is more
-     than fits on any screen this site is read on; past that the mask is
-     already covering everything the extra lines would have covered. */
-  var LINES = 256;
-  var lineBuf = new Float32Array(LINES * 4);
-  var range = null;
-
-  function measureRead(plane) {
-    var vw = window.innerWidth;
-    var vh = window.innerHeight;
-    var n = 0;
-
-    if (!range) range = document.createRange();
-
-    for (var i = 0; i < onScreen.length && n < LINES; i++) {
-      range.selectNodeContents(onScreen[i]);
-      var lines = range.getClientRects();
-      for (var j = 0; j < lines.length && n < LINES; j++) {
-        var r = lines[j];
-        if (r.width < 4 || r.height < 4) continue;
-        if (r.bottom <= 0 || r.top >= vh || r.right <= 0 || r.left >= vw) continue;
-        var o = n * 4;
-        /* Into the plane's uv, whose y runs up from the bottom of the
-           viewport, clipped to the frame it is drawn in. */
-        lineBuf[o] = Math.max(0, r.left) / vw;
-        lineBuf[o + 1] = 1 - Math.min(vh, r.bottom) / vh;
-        lineBuf[o + 2] = Math.min(vw, r.right) / vw;
-        lineBuf[o + 3] = 1 - Math.max(0, r.top) / vh;
-        n++;
-      }
-    }
-
-    plane.read(lineBuf, n);
-  }
-
-  /* One wire between what is being read and the room it is read in, and it
-     runs through the document rather than through an import: the rail
-     announces which project you are in and whoever is listening answers.
-     Neither side knows the other is there, so either can be absent without the
-     other noticing. */
-  document.addEventListener("ce:room", function (ev) {
-    if (cinema.atmos && cinema.atmos.tune) cinema.atmos.tune(ev.detail);
-  });
-
-  /* After the useful site. Never before it, and never during it. */
-  function scheduleCinematics() {
-    var go = function () {
-      try {
-        cinematics();
-      } catch (e) {}
-    };
-    if ("requestIdleCallback" in window) requestIdleCallback(go, { timeout: 2400 });
-    else setTimeout(go, 900);
-  }
-
 
   /* --- 6. the shelf filter ------------------------------------------------- */
 
@@ -961,7 +571,7 @@
     if (!stills.length || !("IntersectionObserver" in window)) return;
     var live = [];
     function sync(v) {
-      if (still() || !v.__in) { if (!v.paused) v.pause(); return; }
+      if (still() || !v.__in || document.hidden) { if (!v.paused) v.pause(); return; }
       var pr = v.play();
       if (pr && pr.catch) pr.catch(function () {});
     }
@@ -975,7 +585,6 @@
       v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
       v.className = img.className;
       if (img.getAttribute("data-vt")) v.setAttribute("data-vt", img.getAttribute("data-vt"));
-      v.setAttribute("role", "img");
       v.setAttribute("aria-label", img.getAttribute("alt") || "");
       v.width = img.width; v.height = img.height;
       v.poster = img.currentSrc || img.src;
@@ -1012,6 +621,7 @@
       new MutationObserver(rewatch).observe(root, { attributes: true, attributeFilter: ["data-motion"] });
     }
     if (mq && typeof mq.addEventListener === "function") mq.addEventListener("change", rewatch);
+    document.addEventListener("visibilitychange", all);
   }
 
   /* --- start --------------------------------------------------------------- */
@@ -1023,10 +633,8 @@
          actually going to be read rather than where it briefly was. */
       arrive();
       reveals();
-      progress();
       menu();
       motionControls();
-      arrival();
       theatre();
       card();
       shelf();
@@ -1049,17 +657,5 @@
   window.addEventListener("load", function () {
     var hidden = document.querySelectorAll("[data-rise]:not(.is-in)");
     if (hidden.length && !("IntersectionObserver" in window)) revealAll();
-    scheduleCinematics();
   });
-
-  /* Turning the system preference on mid-visit stops the renderer outright,
-     rather than leaving a shader running behind somebody who asked for still. */
-  if (mq && typeof mq.addEventListener === "function") {
-    mq.addEventListener("change", function () {
-      if (mq.matches) teardown();
-      else scheduleCinematics();
-    });
-  }
-
-  window.addEventListener("pagehide", teardown);
 })();

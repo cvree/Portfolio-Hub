@@ -139,16 +139,6 @@
 
 <a class="skip" href="#main">Skip to content</a>
 
-<!-- The atmosphere. The gradient wash below is the whole design with no
-     script; when the shader is allowed to run it mounts its canvas in here and
-     renders over it, on every page, for the whole scroll. -->
-<div class="atmos" aria-hidden="true" data-atmos-slot></div>
-<div class="grain" aria-hidden="true"></div>
-<div class="progress" aria-hidden="true">
-  <svg class="progress__ghost" viewBox="0 0 1200 22" preserveAspectRatio="none" focusable="false"><path d="M0 11 H150 L162 11 L170 5 L178 17 L186 11 L196 11 H330 L342 11 L350 3 L358 19 L366 11 L376 11 H510 L522 11 L530 5 L538 17 L546 11 L556 11 H690 L702 11 L710 2 L718 20 L726 11 L736 11 H870 L882 11 L890 5 L898 17 L906 11 L916 11 H1050 L1062 11 L1070 3 L1078 19 L1086 11 L1096 11 H1200" /></svg>
-  <span class="progress__fill" data-progress><svg viewBox="0 0 1200 22" preserveAspectRatio="none" focusable="false"><path d="M0 11 H150 L162 11 L170 5 L178 17 L186 11 L196 11 H330 L342 11 L350 3 L358 19 L366 11 L376 11 H510 L522 11 L530 5 L538 17 L546 11 L556 11 H690 L702 11 L710 2 L718 20 L726 11 L736 11 H870 L882 11 L890 5 L898 17 L906 11 L916 11 H1050 L1062 11 L1070 3 L1078 19 L1086 11 L1096 11 H1200" /></svg></span>
-</div>
-
 <header class="masthead">
   <div class="shell masthead__in">
 
@@ -195,21 +185,9 @@
 
 <main id="main">
 <!-- ===================================================================== -->
-<!-- THE PROJECTION — the identity hero                                    -->
+<!-- THE HERO — name, summary and a static at-a-glance panel                 -->
 <!-- ===================================================================== -->
-<!--
-  One object: the GitHub mark as a real volume — eighteen depth slices of one
-  path stacked along Z in a `preserve-3d` scene, a spectral film clipped to the
-  silhouette, two chromatic ghosts, a scan bar, three orbital rings. The pointer
-  leads the tilt, a drag throws it, a click nudges it; with no pointer it
-  answers to the scroll, and with no script it still drifts on keyframes.
-
-  Decorative, and aria-hidden for that reason: every fact it carries is in the
-  copy beside it.
--->
-<section class="sig" data-signal aria-labelledby="hero-h">
-
-  <div class="sig__field" aria-hidden="true"></div>
+<section class="sig" aria-labelledby="hero-h">
 
   <div class="shell sig__in">
 
@@ -239,18 +217,6 @@
         tools to real-time multiplayer games.
       </p>
 
-      <ul class="sig__stance">
-        <li>NREMT-Certified EMT</li>
-        <li>Health Science</li>
-        <li>Product Builder</li>
-        <li>CSUCI Esports President</li>
-      </ul>
-
-      <p class="sig__avail">
-        <span class="led" aria-hidden="true"></span>
-        Available December 2026 &middot; health informatics, clinical, research and product
-      </p>
-
       <div class="btn-row sig__actions">
         <a class="btn btn--primary" href="#work">
           View projects <span class="arrow" aria-hidden="true">&rarr;</span>
@@ -262,65 +228,30 @@
 
     </div>
 
-    <!-- ---------------------------------------------------------------- -->
-    <!-- the projection                                                    -->
-    <!-- ---------------------------------------------------------------- -->
-    <div class="sig__stage" aria-hidden="true">
-      <div class="holo" data-holo>
-
-        <!-- One definition of the mark. Every layer below is a reference to
-             it, so the silhouette in the depth stack, the film, the two
-             ghosts and the scan bar are all provably the same shape. -->
-        <svg class="holo__defs" width="0" height="0" focusable="false" aria-hidden="true">
-          <defs>
-            <path id="ghm" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
-            <clipPath id="ghm-clip" clipPathUnits="objectBoundingBox">
-              <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" transform="scale(0.0416666667)" />
-            </clipPath>
-          </defs>
-        </svg>
-
-        <span class="holo__beam"></span>
-        <span class="holo__grid"></span>
-
-        <div class="holo__space">
-
-          <span class="holo__ring" style="--r:0"></span>
-          <span class="holo__ring" style="--r:1"></span>
-          <span class="holo__ring" style="--r:2"></span>
-
-          <div class="holo__spin">
-            <div class="holo__body">
-          <svg class="holo__slice" style="--i:1" viewBox="0 0 24 24" focusable="false"><use href="#ghm" /></svg>
-          <svg class="holo__slice" style="--i:2" viewBox="0 0 24 24" focusable="false"><use href="#ghm" /></svg>
-          <svg class="holo__slice" style="--i:3" viewBox="0 0 24 24" focusable="false"><use href="#ghm" /></svg>
-          <svg class="holo__slice" style="--i:4" viewBox="0 0 24 24" focusable="false"><use href="#ghm" /></svg>
-          <svg class="holo__slice" style="--i:5" viewBox="0 0 24 24" focusable="false"><use href="#ghm" /></svg>
-          <svg class="holo__slice" style="--i:6" viewBox="0 0 24 24" focusable="false"><use href="#ghm" /></svg>
-          <svg class="holo__slice" style="--i:7" viewBox="0 0 24 24" focusable="false"><use href="#ghm" /></svg>
-          <svg class="holo__slice" style="--i:8" viewBox="0 0 24 24" focusable="false"><use href="#ghm" /></svg>
-          <svg class="holo__slice" style="--i:9" viewBox="0 0 24 24" focusable="false"><use href="#ghm" /></svg>
-          <svg class="holo__slice" style="--i:10" viewBox="0 0 24 24" focusable="false"><use href="#ghm" /></svg>
-          <svg class="holo__slice" style="--i:11" viewBox="0 0 24 24" focusable="false"><use href="#ghm" /></svg>
-          <svg class="holo__slice" style="--i:12" viewBox="0 0 24 24" focusable="false"><use href="#ghm" /></svg>
-          <svg class="holo__slice" style="--i:13" viewBox="0 0 24 24" focusable="false"><use href="#ghm" /></svg>
-          <svg class="holo__slice" style="--i:14" viewBox="0 0 24 24" focusable="false"><use href="#ghm" /></svg>
-          <svg class="holo__slice" style="--i:15" viewBox="0 0 24 24" focusable="false"><use href="#ghm" /></svg>
-          <svg class="holo__slice" style="--i:16" viewBox="0 0 24 24" focusable="false"><use href="#ghm" /></svg>
-          <svg class="holo__slice" style="--i:17" viewBox="0 0 24 24" focusable="false"><use href="#ghm" /></svg>
-          <svg class="holo__slice" style="--i:18" viewBox="0 0 24 24" focusable="false"><use href="#ghm" /></svg>
-              <span class="holo__ghost holo__ghost--c"></span>
-              <span class="holo__ghost holo__ghost--m"></span>
-              <span class="holo__film"></span>
-              <span class="holo__scan"></span>
-            </div>
-          </div>
-
+    <aside class="sig__glance" aria-label="At a glance">
+      <dl class="glance">
+        <div class="glance__row">
+          <dt>Certification</dt>
+          <dd>NREMT-Certified EMT</dd>
         </div>
-
-        <span class="holo__plate"></span>
-      </div>
-    </div>
+        <div class="glance__row">
+          <dt>Training</dt>
+          <dd>Phlebotomy Technician, NHA exam in preparation</dd>
+        </div>
+        <div class="glance__row">
+          <dt>Education</dt>
+          <dd>B.S. Health Science, CSU Channel Islands, December 2026</dd>
+        </div>
+        <div class="glance__row">
+          <dt>Leadership</dt>
+          <dd>President, CSUCI Esports Club</dd>
+        </div>
+        <div class="glance__row">
+          <dt>Open to</dt>
+          <dd>Health informatics, clinical, research and product roles</dd>
+        </div>
+      </dl>
+    </aside>
 
   </div>
 </section>

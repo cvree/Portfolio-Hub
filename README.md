@@ -1,5 +1,15 @@
 # Portfolio-Hub
 
+> **2026-12-16: light-weight pass.** The WebGL atmosphere plane, the 3D
+> projected GitHub mark, the pulse layer, the ECG reading-progress bar, the
+> grain overlay, the masthead backdrop blur and every looping animation were
+> removed so the site is cheap to run on any machine. The hero is now the name,
+> a short summary and a static at-a-glance panel. Sections below that describe
+> those effects are history, not the current design. Do not add WebGL, canvas,
+> 3D scenes, backdrop blur or endless animation back (`tests/motion.spec.ts`
+> fails if a page has a canvas, a WebGL context, a looping animation or a
+> backdrop filter).
+
 The portfolio and online résumé of **Connor Eppolito** — Health Science ·
 NREMT-certified EMT · product builder · esports leader.
 
