@@ -155,6 +155,27 @@ test.describe('the space background and the card', () => {
     expect(dim).toBeGreaterThan(0.5);
   });
 
+  test('the photograph stays a size a GPU can hold, and its scale never changes on scroll', async ({ browser }) => {
+    /* A 5600 px photograph re-rastered at a new scale every frame tore the
+       page on large high-density screens. */
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
+    const page = await ctx.newPage();
+    await page.goto('index.html', { waitUntil: 'load' });
+    const earth = page.locator('[data-space-earth]');
+    expect(await earth.evaluate((e: HTMLImageElement) => e.naturalWidth)).toBeLessThanOrEqual(3200);
+    const scale = () => earth.evaluate((e) => {
+      const m = new DOMMatrix(getComputedStyle(e).transform);
+      return Math.hypot(m.a, m.b).toFixed(3);
+    });
+    const first = await scale();
+    for (const y of [600, 2400, 9000]) {
+      await page.evaluate((v) => window.scrollTo(0, v), y);
+      await page.waitForTimeout(150);
+      expect(await scale()).toBe(first);
+    }
+    await ctx.close();
+  });
+
   test('with reduced motion the Earth holds still but the veil still darkens', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize({ width: 1440, height: 900 });

@@ -18,10 +18,10 @@ const OUT = path.join(ROOT, 'assets', 'space');
 const src = process.argv[2];
 if (!src) { console.error('usage: node tools/build_space.mjs <original>'); process.exit(1); }
 
-/* Large and high-density screens get the photograph at up to 5600 px, taken
+/* Large and high-density screens get the photograph at up to 3200 px, taken
    straight from the 8000 px original (no invented detail). A light sharpen
    after each downscale keeps the city lights as points rather than smudges. */
-const WIDE = process.argv.includes('--strips') ? [] : [960, 1600, 2400, 3200, 4000, 5600];
+const WIDE = process.argv.includes('--strips') ? [] : [960, 1600, 2400, 3200];
 for (const w of WIDE) {
   const base = sharp(src).resize({ width: w, kernel: 'lanczos3' }).sharpen({ sigma: 0.6 }).modulate({ brightness: 0.92 });
   const encoders = [['avif', (s) => s.avif({ quality: w > 2400 ? 56 : 52, effort: 6 })]];
