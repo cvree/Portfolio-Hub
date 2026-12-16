@@ -3882,3 +3882,22 @@ figure.shot{ position:relative; }
 @media print{
   .openpill{ display:none !important; }
 }
+
+/* --- recordings ------------------------------------------------------------ */
+/* Short, silent loops of each project running. They load only when they come
+   into view, and stay on their first frame when motion is off. */
+video[data-demo]{ display:block; background:var(--ink-raised); }
+.tile__shot video{ width:100%; height:100%; object-fit:cover; object-position:top center; display:block; }
+.demo video{ width:100%; height:auto; border-radius:inherit; }
+.shotframe--phone{ max-width:min(100%, 420px); margin-inline:auto; }
+@media (min-width:44rem){
+  .tile--wide{ grid-column:span 2; }
+  .tile--wide .tile__shot{ aspect-ratio:16/9; }
+}
+/* The tape sits on the edges, so the recording stays in view. */
+.tape{ --tape-y:4%; --tape-r:-3deg; }
+.tape--b{ --tape-y:86%; --tape-r:2deg; }
+.tile:hover .tape,
+.tile:focus-within .tape{ --tape-y:-20%; }
+.tile:hover .tape--b,
+.tile:focus-within .tape--b{ --tape-y:110%; }

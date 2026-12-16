@@ -145,6 +145,35 @@ def font_face_css() -> str:
     return css
 
 
+_A_TAG = re.compile(r"<a\b[^>]*>", re.S)
+
+
+def new_tab(html: str) -> str:
+    """Every link that leaves the site, and the résumé PDF, opens in a new tab
+    (owner, 2026-12-16). Links inside the site stay in the same tab."""
+
+    def fix(m: re.Match) -> str:
+        tag = m.group(0)
+        href = re.search(r'href="([^"]*)"', tag)
+        if not href:
+            return tag
+        url = href.group(1)
+        if not (url.startswith(("http://", "https://")) or url.endswith(".pdf")):
+            return tag
+        if "target=" not in tag:
+            tag = tag[:-1].rstrip() + ' target="_blank">'
+        rel = re.search(r'rel="([^"]*)"', tag)
+        if rel:
+            parts = rel.group(1).split()
+            if "noopener" not in parts:
+                tag = tag.replace(rel.group(0), 'rel="%s"' % " ".join(parts + ["noopener"]))
+        else:
+            tag = tag[:-1] + ' rel="noopener">'
+        return tag
+
+    return _A_TAG.sub(fix, html)
+
+
 def build(check: bool = False) -> int:
     template = (ROOT / "templates" / "base.html").read_text(encoding="utf-8")
     fonts = font_face_css()
@@ -191,6 +220,8 @@ def build(check: bool = False) -> int:
         }
         for token, value in replacements.items():
             page = page.replace(token, value)
+
+        page = new_tab(page)
 
         left = re.findall(r"\{\{[A-Z]+\}\}", page)
         if left:

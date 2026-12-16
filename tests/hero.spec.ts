@@ -508,7 +508,10 @@ test.describe('the six rooms', () => {
       const el = page.locator(sel).first();
       await expect(el).toHaveAttribute('aria-hidden', 'true');
     }
-    const alts = await page.$$eval('.scene__shot', (els) => els.map((e) => (e.getAttribute('alt') || '').length));
+    /* A still carries its alt; a recording is hidden and described by the text right after it. */
+    const alts = await page.$$eval('.scene__shot', (els) =>
+      els.map((e) => (e.tagName === 'VIDEO' ? (e.nextElementSibling?.textContent || '') : e.getAttribute('alt') || '').length)
+    );
     expect(alts.length).toBeGreaterThanOrEqual(8);
     expect(Math.min(...alts)).toBeGreaterThan(60);
   });

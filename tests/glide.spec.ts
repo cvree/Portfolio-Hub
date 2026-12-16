@@ -103,7 +103,7 @@ test('the smaller pieces came with it, and the status key that explains them', a
   await expect(section.locator('.tiles .tile')).toHaveCount(15);
   /* Everything that runs carries a capture of itself running and its current
      version. What has only a name gets a stamp, not a capture pretending. */
-  await expect(section.locator('.tiles .tile__shot img')).toHaveCount(10);
+  await expect(section.locator('.tiles .tile__shot :is(img, video)')).toHaveCount(10);
   await expect(section.locator('.tiles .tile--soon .soon__stamp')).toHaveCount(4);
   await expect(section.locator('.tiles .tile__v')).toHaveCount(15);
   await expect(section.getByRole('link', { name: /^Story Atlas \(opens/ })).toHaveAttribute(
@@ -180,6 +180,6 @@ test('every project on the home page states the version it is at', async ({ page
     .evaluateAll((els) => els.map((e) => (e.textContent || '').trim()).filter((t) => /^v?\d+\.\d+/.test(t)));
   expect(versions).toEqual([
     'v14.1.0', 'v1.40.0', 'v0.1.0', 'v1.0.0', 'v1.0.1', 'v0.1.0',
-    'v2.31.0', 'v0.3.0', 'v1.0.0', 'v1.0.0', 'v1.0.0', 'v1.0.0', 'v1.0.0', 'v1.0.0', 'v1.2.0',
+    'v2.31.0', 'v1.0.0', 'v0.3.0', 'v1.0.0', 'v1.0.0', 'v1.0.0', 'v1.0.0', 'v1.0.0', 'v1.2.0',
   ]);
 });

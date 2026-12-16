@@ -952,6 +952,34 @@
     show("all", false);
   }
 
+  /* --- recordings ------------------------------------------------------------
+     Each project's loop loads and plays only while it is on screen, and never
+     while motion is off: then it rests on its poster frame. */
+  function demos() {
+    var vids = document.querySelectorAll("video[data-demo]");
+    if (!vids.length) return;
+    var seen = [];
+    function sync(v) {
+      if (still() || !v.__in) { if (!v.paused) v.pause(); return; }
+      if (v.preload !== "auto") v.preload = "auto";
+      var pr = v.play();
+      if (pr && pr.catch) pr.catch(function () {});
+    }
+    function all() { for (var i = 0; i < seen.length; i++) sync(seen[i]); }
+    if (!("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      for (var i = 0; i < es.length; i++) {
+        es[i].target.__in = es[i].isIntersecting;
+        sync(es[i].target);
+      }
+    }, { rootMargin: "200px 0px" });
+    for (var i = 0; i < vids.length; i++) { seen.push(vids[i]); io.observe(vids[i]); }
+    if (window.MutationObserver) {
+      new MutationObserver(all).observe(root, { attributes: true, attributeFilter: ["data-motion"] });
+    }
+    if (mq && typeof mq.addEventListener === "function") mq.addEventListener("change", all);
+  }
+
   /* --- start --------------------------------------------------------------- */
 
   function start() {
@@ -968,6 +996,7 @@
       theatre();
       card();
       shelf();
+      demos();
     } catch (err) {
       /* A failure in any of the above must never leave content hidden. */
       revealAll();
