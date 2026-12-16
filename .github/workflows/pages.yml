@@ -90,9 +90,6 @@ jobs:
     needs: check
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       # `enablement` asks the action to create the Pages site if it does not
@@ -105,5 +102,17 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
+
+  # Deploying in its own job, after the upload job has finished, gives the
+  # artifact time to become visible. In the same job, deploy-pages sometimes
+  # looks it up too early and fails with "No artifacts named github-pages".
+  publish:
+    needs: deploy
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
