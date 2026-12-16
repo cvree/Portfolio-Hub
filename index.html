@@ -195,17 +195,25 @@
 -->
 <div class="space" aria-hidden="true" data-space>
   <picture>
+    <source type="image/avif" media="(orientation: portrait) and (max-width: 600px)"
+            srcset="assets/space/earth-strip-600.avif 600w,
+                    assets/space/earth-strip-1000.avif 1000w"
+            sizes="56vh" />
+    <source type="image/webp" media="(orientation: portrait) and (max-width: 600px)"
+            srcset="assets/space/earth-strip-600.webp 600w,
+                    assets/space/earth-strip-1000.webp 1000w"
+            sizes="56vh" />
     <source type="image/avif"
             srcset="assets/space/earth-960.avif 960w,
                     assets/space/earth-1600.avif 1600w,
                     assets/space/earth-2400.avif 2400w"
-            sizes="(orientation: portrait) 185vh, max(100vw, 225vh)" />
+            sizes="(orientation: portrait) 190vh, max(100vw, 225vh)" />
     <img class="space__earth" data-space-earth
          src="assets/space/earth-1600.webp"
          srcset="assets/space/earth-960.webp 960w,
                  assets/space/earth-1600.webp 1600w,
                  assets/space/earth-2400.webp 2400w"
-         sizes="(orientation: portrait) 185vh, max(100vw, 225vh)"
+         sizes="(orientation: portrait) 190vh, max(100vw, 225vh)"
          width="2400" height="1600" decoding="async"
          alt="City lights from the Midwest to the East Coast at night, seen from the International Space Station, with the station's hardware above the horizon." />
   </picture>
