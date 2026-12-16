@@ -103,7 +103,7 @@ test('the smaller pieces came with it, and the status key that explains them', a
   await expect(section.locator('.tiles .tile')).toHaveCount(15);
   /* Everything that runs carries a capture of itself running and its current
      version. What has only a name gets a stamp, not a capture pretending. */
-  await expect(section.locator('.tiles .tile__shot :is(img, video)')).toHaveCount(10);
+  await expect(section.locator('.tiles .tile__shot img')).toHaveCount(10);
   await expect(section.locator('.tiles .tile--soon .soon__stamp')).toHaveCount(4);
   await expect(section.locator('.tiles .tile__v')).toHaveCount(15);
   await expect(section.getByRole('link', { name: /^Story Atlas \(opens/ })).toHaveAttribute(

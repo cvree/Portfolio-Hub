@@ -3886,9 +3886,8 @@ figure.shot{ position:relative; }
 /* --- recordings ------------------------------------------------------------ */
 /* Short, silent loops of each project running. They load only when they come
    into view, and stay on their first frame when motion is off. */
-video[data-demo]{ display:block; background:var(--ink-raised); }
 .tile__shot video{ width:100%; height:100%; object-fit:cover; object-position:top center; display:block; }
-.demo video{ width:100%; height:auto; border-radius:inherit; }
+.demo img, .demo video{ display:block; width:100%; height:auto; border-radius:inherit; }
 .shotframe--phone{ max-width:min(100%, 420px); margin-inline:auto; }
 @media (min-width:44rem){
   .tile--wide{ grid-column:span 2; }

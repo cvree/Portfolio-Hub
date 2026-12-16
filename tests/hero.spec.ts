@@ -508,9 +508,9 @@ test.describe('the six rooms', () => {
       const el = page.locator(sel).first();
       await expect(el).toHaveAttribute('aria-hidden', 'true');
     }
-    /* A still carries its alt; a recording is hidden and described by the text right after it. */
+    /* A still keeps its alt; once its recording swaps in, the recording carries it as its label. */
     const alts = await page.$$eval('.scene__shot', (els) =>
-      els.map((e) => (e.tagName === 'VIDEO' ? (e.nextElementSibling?.textContent || '') : e.getAttribute('alt') || '').length)
+      els.map((e) => (e.getAttribute('alt') || e.getAttribute('aria-label') || '').length)
     );
     expect(alts.length).toBeGreaterThanOrEqual(8);
     expect(Math.min(...alts)).toBeGreaterThan(60);
