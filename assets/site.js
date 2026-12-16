@@ -585,7 +585,6 @@
       v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
       v.className = img.className;
       if (img.getAttribute("data-vt")) v.setAttribute("data-vt", img.getAttribute("data-vt"));
-      v.setAttribute("role", "img");
       v.setAttribute("aria-label", img.getAttribute("alt") || "");
       v.width = img.width; v.height = img.height;
       v.poster = img.currentSrc || img.src;
