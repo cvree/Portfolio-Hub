@@ -185,6 +185,35 @@
 
 <main id="main">
 <!-- ===================================================================== -->
+<!-- THE BACKGROUND — Earth at night from the International Space Station  -->
+<!-- ===================================================================== -->
+<!--
+  One fixed photograph behind the whole page. Scrolling moves it with a
+  transform only (site.js, space()), and a veil darkens it as the reader
+  leaves the hero, so the text over it stays readable. No canvas, no filter,
+  no loop. ISS075-E-0227352, image credit CSA/Joshua Kutryk.
+-->
+<div class="space" aria-hidden="true" data-space>
+  <picture>
+    <source type="image/avif"
+            srcset="assets/space/earth-960.avif 960w,
+                    assets/space/earth-1600.avif 1600w,
+                    assets/space/earth-2400.avif 2400w"
+            sizes="(orientation: portrait) 185vh, max(100vw, 225vh)" />
+    <img class="space__earth" data-space-earth
+         src="assets/space/earth-1600.webp"
+         srcset="assets/space/earth-960.webp 960w,
+                 assets/space/earth-1600.webp 1600w,
+                 assets/space/earth-2400.webp 2400w"
+         sizes="(orientation: portrait) 185vh, max(100vw, 225vh)"
+         width="2400" height="1600" decoding="async"
+         alt="City lights from the Midwest to the East Coast at night, seen from the International Space Station, with the station's hardware above the horizon." />
+  </picture>
+  <div class="space__veil"></div>
+  <div class="space__dim" data-space-dim></div>
+</div>
+
+<!-- ===================================================================== -->
 <!-- THE HERO — name, summary and a static at-a-glance panel                 -->
 <!-- ===================================================================== -->
 <section class="sig" aria-labelledby="hero-h">
@@ -252,6 +281,11 @@
         </div>
       </dl>
     </aside>
+
+    <p class="sig__credit">
+      Earth at night from the International Space Station, Oct. 18, 2026.
+      Image: CSA/Joshua Kutryk
+    </p>
 
   </div>
 </section>

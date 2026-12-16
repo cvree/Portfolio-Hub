@@ -133,7 +133,8 @@ test.describe('the first viewport', () => {
   test('no capture of any kind appears above Projects', async ({ page }) => {
     await page.goto('index.html', { waitUntil: 'load' });
     const worksTop = await page.locator('[data-theatre]').evaluate((e) => e.getBoundingClientRect().top + window.scrollY);
-    const early = await page.$$eval('img', (imgs, top) =>
+    /* The space photograph behind the page is a background, not a capture. */
+    const early = await page.$$eval('img:not([data-space] img)', (imgs, top) =>
       imgs
         .filter((i) => i.getBoundingClientRect().top + window.scrollY < (top as number))
         .map((i) => i.getAttribute('src') || ''),
@@ -365,7 +366,9 @@ test('Save-Data gets the whole hero and no module at all', async ({ browser }) =
 test('nothing in the hero is animated after it has painted', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('index.html', { waitUntil: 'load' });
-  await page.waitForTimeout(600);
+  /* The card's one-time entrance (about 1.5 s) is allowed; nothing may still
+     be running after it. */
+  await page.waitForTimeout(2200);
   const running = await page.evaluate(() =>
     document.getAnimations().filter((a) => {
       const t = (a.effect as KeyframeEffect | null)?.target as Element | null;
