@@ -180,6 +180,6 @@ test('every project on the home page states the version it is at', async ({ page
     .evaluateAll((els) => els.map((e) => (e.textContent || '').trim()).filter((t) => /^v?\d+\.\d+/.test(t)));
   expect(versions).toEqual([
     'v14.1.0', 'v1.40.0', 'v0.1.0', 'v1.0.0', 'v1.0.1', 'v0.1.0',
-    'v2.31.0', 'v0.3.0', 'v1.0.0', 'v1.0.0', 'v1.0.0', 'v1.0.0', 'v1.0.0', 'v1.0.0', 'v1.2.0',
+    'v2.31.0', 'v1.0.0', 'v0.3.0', 'v1.0.0', 'v1.0.0', 'v1.0.0', 'v1.0.0', 'v1.0.0', 'v1.2.0',
   ]);
 });

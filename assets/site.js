@@ -952,6 +952,68 @@
     show("all", false);
   }
 
+  /* --- recordings ------------------------------------------------------------
+     A still carrying data-demo is swapped for its silent loop once it is near
+     the screen, and only when motion is on. The still stays the first paint,
+     the no-script view and the printed page; the loop plays only on screen. */
+  function demos() {
+    var stills = document.querySelectorAll("img[data-demo]");
+    if (!stills.length || !("IntersectionObserver" in window)) return;
+    var live = [];
+    function sync(v) {
+      if (still() || !v.__in) { if (!v.paused) v.pause(); return; }
+      var pr = v.play();
+      if (pr && pr.catch) pr.catch(function () {});
+    }
+    function all() { for (var i = 0; i < live.length; i++) sync(live[i]); }
+    var watch = new IntersectionObserver(function (es) {
+      for (var i = 0; i < es.length; i++) { es[i].target.__in = es[i].isIntersecting; sync(es[i].target); }
+    });
+    function swap(img) {
+      var v = document.createElement("video");
+      v.muted = true; v.loop = true; v.playsInline = true; v.preload = "auto";
+      v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
+      v.className = img.className;
+      if (img.getAttribute("data-vt")) v.setAttribute("data-vt", img.getAttribute("data-vt"));
+      v.setAttribute("role", "img");
+      v.setAttribute("aria-label", img.getAttribute("alt") || "");
+      v.width = img.width; v.height = img.height;
+      v.poster = img.currentSrc || img.src;
+      v.addEventListener("canplay", function once() {
+        v.removeEventListener("canplay", once);
+        if (!img.parentNode) return;
+        img.parentNode.replaceChild(v, img);
+        live.push(v);
+        watch.observe(v);
+      });
+      v.src = img.getAttribute("data-demo");
+    }
+    var near = new IntersectionObserver(function (es) {
+      for (var i = 0; i < es.length; i++) {
+        if (!es[i].isIntersecting || still()) continue;
+        near.unobserve(es[i].target);
+        swap(es[i].target);
+      }
+    }, { rootMargin: "200px 0px" });
+    /* Nothing is fetched before the page has finished loading and settled. */
+    function begin() {
+      setTimeout(function () { for (var i = 0; i < stills.length; i++) near.observe(stills[i]); }, 2000);
+    }
+    if (document.readyState === "complete") begin();
+    else window.addEventListener("load", begin);
+    function rewatch() {
+      all();
+      if (!still()) {
+        var left = document.querySelectorAll("img[data-demo]");
+        for (var j = 0; j < left.length; j++) { near.unobserve(left[j]); near.observe(left[j]); }
+      }
+    }
+    if (window.MutationObserver) {
+      new MutationObserver(rewatch).observe(root, { attributes: true, attributeFilter: ["data-motion"] });
+    }
+    if (mq && typeof mq.addEventListener === "function") mq.addEventListener("change", rewatch);
+  }
+
   /* --- start --------------------------------------------------------------- */
 
   function start() {
@@ -968,6 +1030,7 @@
       theatre();
       card();
       shelf();
+      demos();
     } catch (err) {
       /* A failure in any of the above must never leave content hidden. */
       revealAll();
