@@ -994,8 +994,13 @@
         near.unobserve(es[i].target);
         swap(es[i].target);
       }
-    }, { rootMargin: "300px 0px" });
-    for (var i = 0; i < stills.length; i++) near.observe(stills[i]);
+    }, { rootMargin: "200px 0px" });
+    /* Nothing is fetched before the page has finished loading and settled. */
+    function begin() {
+      setTimeout(function () { for (var i = 0; i < stills.length; i++) near.observe(stills[i]); }, 2000);
+    }
+    if (document.readyState === "complete") begin();
+    else window.addEventListener("load", begin);
     function rewatch() {
       all();
       if (!still()) {
