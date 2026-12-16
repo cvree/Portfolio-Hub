@@ -135,3 +135,48 @@ test.describe('the motion control', () => {
     await expect(page.locator('html')).toHaveAttribute('data-motion', 'off');
   });
 });
+
+/* THE BACKGROUND AND THE CARD.
+   Earth from the station sits behind the home page. It moves with the scroll
+   through one transform, the veil over it darkens as the hero leaves, and with
+   reduced motion the photograph holds still. The at-a-glance card tilts toward
+   a mouse pointer and springs back. */
+test.describe('the space background and the card', () => {
+  test('the Earth moves with the scroll and the veil darkens', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('index.html', { waitUntil: 'load' });
+    const earth = page.locator('[data-space-earth]');
+    await expect(earth).toHaveCount(1);
+    expect(await earth.evaluate((e: HTMLImageElement) => e.complete && e.naturalWidth > 0)).toBe(true);
+    const before = await earth.evaluate((e) => getComputedStyle(e).transform);
+    await page.mouse.wheel(0, 1600);
+    await expect.poll(() => earth.evaluate((e) => getComputedStyle(e).transform)).not.toBe(before);
+    const dim = await page.locator('[data-space-dim]').evaluate((e) => Number(getComputedStyle(e).opacity));
+    expect(dim).toBeGreaterThan(0.5);
+  });
+
+  test('with reduced motion the Earth holds still but the veil still darkens', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('index.html', { waitUntil: 'load' });
+    await page.mouse.wheel(0, 1600);
+    await page.waitForTimeout(600);
+    expect(await page.locator('[data-space-earth]').evaluate((e) => getComputedStyle(e).transform)).toBe('none');
+    const dim = await page.locator('[data-space-dim]').evaluate((e) => Number(getComputedStyle(e).opacity));
+    expect(dim).toBeGreaterThan(0.5);
+  });
+
+  test('the card tilts toward the pointer and springs back', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('index.html', { waitUntil: 'load' });
+    await page.waitForTimeout(1500);
+    const card = page.locator('.sig__glance');
+    const box = (await card.boundingBox())!;
+    await page.mouse.move(box.x + box.width * 0.9, box.y + box.height * 0.15);
+    await page.mouse.move(box.x + box.width * 0.92, box.y + box.height * 0.1, { steps: 4 });
+    await expect(card).toHaveClass(/is-live/);
+    expect(await card.evaluate((e) => (e as HTMLElement).style.getPropertyValue('--ry'))).not.toBe('0deg');
+    await page.mouse.move(10, 880);
+    await expect(card).not.toHaveClass(/is-live/);
+  });
+});

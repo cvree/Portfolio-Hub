@@ -624,6 +624,106 @@
     document.addEventListener("visibilitychange", all);
   }
 
+  /* --- the background and the card --------------------------------------- */
+
+  /* Earth from the station, behind the home page. One transform on scroll,
+     painted at most once a frame and only when the scroll position changed;
+     the dim layer's opacity rises as the reader leaves the hero so the text
+     further down stays readable. With motion off the photograph holds still
+     and only the dimming follows the page. */
+  function space() {
+    var box = document.querySelector("[data-space]");
+    if (!box) return;
+    var earth = box.querySelector("[data-space-earth]");
+    var dim = box.querySelector("[data-space-dim]");
+    var card = document.querySelector(".sig__glance");
+    var vh = window.innerHeight;
+    var span = 1;
+    var queued = false;
+
+    var room = 0;
+    function measure() {
+      vh = window.innerHeight;
+      /* How far the photograph can rise before its lower edge would show. */
+      room = Math.max(0, Math.min(0.4 * vh, earth.offsetTop + earth.offsetHeight - box.clientHeight - 4));
+      span = Math.max(1, document.documentElement.scrollHeight - vh);
+    }
+
+    function paint() {
+      queued = false;
+      var y = Math.max(0, window.scrollY || window.pageYOffset || 0);
+      var p = Math.min(1, y / span);
+      var d = Math.min(1, y / (vh * 0.75));
+      if (dim) dim.style.opacity = (d * 0.62).toFixed(3);
+      if (still()) {
+        earth.style.transform = "";
+        if (card) card.style.translate = "";
+        return;
+      }
+      /* The Earth rises and turns a few degrees across the whole page, as it
+         would under a station moving along its orbit. */
+      var rise = (0.5 * Math.min(1, y / vh) + 0.5 * p) * room;
+      earth.style.transform =
+        "translate3d(0," + (-rise).toFixed(1) + "px,0) rotate(" +
+        (-(0.4 * Math.min(1, y / vh) + 0.6 * p) * 7).toFixed(2) + "deg) scale(" + (1 + p * 0.16).toFixed(3) + ")";
+      /* The card floats a little ahead of the page while the hero is on screen. */
+      if (card) card.style.translate = y < vh * 1.2 ? "0 " + (-y * 0.1).toFixed(1) + "px" : "";
+    }
+
+    function ask() {
+      if (queued) return;
+      queued = true;
+      window.requestAnimationFrame(paint);
+    }
+
+    measure();
+    paint();
+    window.addEventListener("scroll", ask, { passive: true });
+    window.addEventListener("resize", function () { measure(); ask(); });
+    window.addEventListener("load", function () { measure(); ask(); });
+    if ("ResizeObserver" in window) new ResizeObserver(function () { measure(); ask(); }).observe(document.body);
+    new MutationObserver(ask).observe(root, { attributes: true, attributeFilter: ["data-motion"] });
+    if (mq && mq.addEventListener) mq.addEventListener("change", ask);
+  }
+
+  /* The at-a-glance card tilts toward a mouse pointer and a soft light follows
+     it. Mouse and trackpad only; the card springs back when the pointer leaves. */
+  function glance() {
+    var c = document.querySelector(".sig__glance");
+    if (!c || !window.matchMedia || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    var rect = null;
+    var last = null;
+    var frame = 0;
+
+    function apply() {
+      frame = 0;
+      if (!last || !rect || still()) return;
+      var x = Math.min(1, Math.max(0, (last.clientX - rect.left) / rect.width));
+      var y = Math.min(1, Math.max(0, (last.clientY - rect.top) / rect.height));
+      c.classList.add("is-live");
+      c.style.setProperty("--ry", ((x - 0.5) * 16).toFixed(2) + "deg");
+      c.style.setProperty("--rx", ((0.5 - y) * 12).toFixed(2) + "deg");
+      c.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+      c.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+    }
+
+    c.addEventListener("pointerenter", function () { rect = c.getBoundingClientRect(); });
+    c.addEventListener("pointermove", function (ev) {
+      if (ev.pointerType !== "mouse" && ev.pointerType !== "pen") return;
+      if (!rect) rect = c.getBoundingClientRect();
+      last = ev;
+      if (!frame) frame = window.requestAnimationFrame(apply);
+    });
+    c.addEventListener("pointerleave", function () {
+      rect = null;
+      last = null;
+      c.classList.remove("is-live");
+      c.style.setProperty("--rx", "0deg");
+      c.style.setProperty("--ry", "0deg");
+    });
+    window.addEventListener("scroll", function () { rect = null; }, { passive: true });
+  }
+
   /* --- start --------------------------------------------------------------- */
 
   function start() {
@@ -639,6 +739,8 @@
       card();
       shelf();
       demos();
+      space();
+      glance();
     } catch (err) {
       /* A failure in any of the above must never leave content hidden. */
       revealAll();

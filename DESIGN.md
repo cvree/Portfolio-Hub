@@ -10,6 +10,14 @@
 > fails if a page has a canvas, a WebGL context, a looping animation or a
 > backdrop filter).
 
+> **2026-12-16: space background.** The home page sits on one fixed photograph,
+> Earth at night from the ISS (ISS075-E-0227352, image credit CSA/Joshua
+> Kutryk, credited under the hero). It rises and turns slightly with the scroll
+> through a single transform, and a veil darkens it as the hero leaves so text
+> stays readable; with reduced motion it holds still. The at-a-glance card
+> arrives with a one-time turn and tilts toward a mouse pointer. Derivatives
+> come from `tools/build_space.mjs` (AVIF and WebP, 960/1600/2400 px).
+
 The design system behind [cvree.github.io/Portfolio-Hub](https://cvree.github.io/Portfolio-Hub/).
 
 > **Care. Code. Competition. One signal.**

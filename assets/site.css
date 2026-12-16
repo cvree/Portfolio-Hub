@@ -1312,6 +1312,135 @@ html[data-motion="off"] ::view-transition-new(*){ animation-duration:1ms !import
   color:var(--text);
 }
 
+/* ---------------------------------------------------------------------------
+   3.1 · THE BACKGROUND: EARTH FROM THE STATION
+   ---------------------------------------------------------------------------
+   One fixed photograph behind the home page (ISS075-E-0227352, image credit
+   CSA/Joshua Kutryk). site.js moves it with a single transform as the page
+   scrolls and raises the dim layer's opacity as the reader leaves the hero.
+   Both are compositor-only. Nothing here loops, blurs or filters.
+   --------------------------------------------------------------------------- */
+
+body:has(> main > .space){ background:transparent; }
+html:has(.space){ background:var(--ink); }
+
+.space{
+  position:fixed;
+  inset:0 0 auto 0;
+  height:100lvh;
+  z-index:-1;
+  overflow:hidden;
+  pointer-events:none;
+  background:#020305;
+}
+.space picture{ display:contents; }
+.space__earth{
+  position:absolute;
+  left:0; top:0;
+  width:100%;
+  height:150%;
+  max-width:none;
+  object-fit:cover;
+  /* Left-aligned so the station's hardware sits behind the card, not the name. */
+  object-position:0 0;
+  transform-origin:50% 78%;
+  will-change:transform;
+}
+/* Fixed darkening: under the name on the left, and along the top so the
+   masthead edge stays clean. */
+.space__veil{
+  position:absolute; inset:0;
+  background:
+    linear-gradient(90deg, rgba(2,3,5,.72) 0%, rgba(2,3,5,.38) 38%, rgba(2,3,5,0) 62%),
+    linear-gradient(180deg, rgba(2,3,5,.55) 0%, rgba(2,3,5,0) 22%);
+}
+/* The scroll veil. JS sets its opacity; with no script it holds a middle
+   value so the project text further down still reads. */
+.space__dim{
+  position:absolute; inset:0;
+  background:#050608;
+  opacity:.58;
+  will-change:opacity;
+}
+html.js .space__dim{ opacity:0; }
+
+@media (orientation:portrait), (max-width:760px){
+  .space__earth{ height:122%; }
+  .space__veil{
+    background:
+      linear-gradient(180deg, rgba(2,3,5,.6) 0%, rgba(2,3,5,.45) 45%, rgba(2,3,5,.15) 68%, rgba(2,3,5,.35) 100%);
+  }
+}
+
+.sig__credit{
+  grid-area:credit;
+  justify-self:end;
+  max-width:30rem;
+  font-family:var(--mono);
+  font-size:.62rem;
+  letter-spacing:.08em;
+  line-height:1.5;
+  color:color-mix(in srgb, var(--text) 78%, transparent);
+  text-align:right;
+  background:rgba(2,3,5,.66);
+  padding:.35rem .6rem;
+  border-radius:3px;
+}
+
+/* ---------------------------------------------------------------------------
+   3.2 · THE CARD MOVES
+   ---------------------------------------------------------------------------
+   The at-a-glance card arrives once with a small turn, tilts toward a mouse
+   pointer, and carries a light that follows it. Each of these runs only on
+   entrance or interaction and stops with reduced motion.
+   --------------------------------------------------------------------------- */
+
+.sig__in{ grid-template-areas:"copy stage" ". credit"; }
+.sig__glance{
+  position:relative;
+  background:color-mix(in srgb, var(--ink-raised) 90%, transparent);
+  box-shadow:0 40px 80px -40px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.02);
+  transform:perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition:transform 700ms cubic-bezier(.18,1.35,.4,1), border-color 300ms var(--ease);
+}
+.sig__glance::before{
+  content:"";
+  position:absolute; inset:-1px;
+  border-radius:inherit;
+  pointer-events:none;
+  background:radial-gradient(28rem circle at var(--mx, 50%) var(--my, 0%),
+    color-mix(in srgb, var(--accent) 16%, transparent), transparent 60%);
+  opacity:0;
+  transition:opacity 400ms var(--ease);
+}
+.sig__glance.is-live{ transition:transform 140ms linear, border-color 300ms var(--ease); border-color:color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.sig__glance.is-live::before{ opacity:1; }
+.sig__glance .glance{ position:relative; }
+
+@media (prefers-reduced-motion:no-preference){
+  html.js:not([data-motion="off"]) .sig__glance{
+    animation:glance-in 1100ms cubic-bezier(.16,1.2,.3,1) 150ms backwards;
+  }
+  html.js:not([data-motion="off"]) .glance__row{
+    animation:glance-row 700ms var(--ease-snap) backwards;
+  }
+  html.js:not([data-motion="off"]) .glance__row:nth-child(1){ animation-delay:420ms; }
+  html.js:not([data-motion="off"]) .glance__row:nth-child(2){ animation-delay:500ms; }
+  html.js:not([data-motion="off"]) .glance__row:nth-child(3){ animation-delay:580ms; }
+  html.js:not([data-motion="off"]) .glance__row:nth-child(4){ animation-delay:660ms; }
+  html.js:not([data-motion="off"]) .glance__row:nth-child(5){ animation-delay:740ms; }
+}
+@keyframes glance-in{
+  from{ transform:perspective(1000px) rotateX(16deg) rotateY(-18deg) translate3d(40px, 50px, 0); opacity:.3; }
+}
+@keyframes glance-row{
+  from{ transform:translate3d(18px, 0, 0); opacity:.25; }
+}
+@media (prefers-reduced-motion:reduce){
+  .sig__glance{ transform:none; transition:none; }
+}
+html[data-motion="off"] .sig__glance{ transform:none; transition:none; }
+
 /* ===========================================================================
    4. NATIVE SCROLL-DRIVEN MOTION
    ---------------------------------------------------------------------------
@@ -2183,7 +2312,7 @@ html[data-motion="off"] ::view-transition-new(*){ animation-duration:1ms !import
 
   .sig__in{
     grid-template-columns:minmax(0,1fr);
-    grid-template-areas:"copy" "stage";
+    grid-template-areas:"copy" "stage" "credit";
     row-gap:clamp(1.5rem, 3.5vh, 2.5rem);
     padding-block:clamp(1.75rem, 4vh, 3rem) clamp(2rem, 5vh, 3.5rem);
     min-height:auto;
