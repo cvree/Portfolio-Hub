@@ -904,7 +904,7 @@
       all: "every project on the shelf",
       live: "projects that are live",
       building: "projects in progress",
-      soon: "projects with updates coming soon",
+      soon: "planned projects",
     };
 
     function has(tile, key) {
