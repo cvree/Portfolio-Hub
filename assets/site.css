@@ -1183,6 +1183,83 @@ html[data-motion="off"] ::view-transition-new(*){ animation-duration:1ms !import
 @media (max-width:1120px){ .masthead .motionbtn{ display:none !important; } }
 .navmob__panel .motionbtn{ width:100%; justify-content:center; margin-top:1rem; min-height:48px; }
 
+/* ---------------------------------------------------------------------------
+   THE TOP BAR, REFINED
+   ---------------------------------------------------------------------------
+   The links sit in one capsule, the current place is a filled pill rather than
+   an underline, and the bar's lower edge is a thin glow like the atmosphere's
+   limb in the photograph. On the home page the bar is slightly see-through
+   over the Earth and firms up once the page scrolls (site.js sets
+   .is-scrolled). No blur: a tinted gradient does the job for free.
+   --------------------------------------------------------------------------- */
+
+.masthead{
+  border-bottom-color:transparent;
+  transition:background-color 300ms var(--ease), box-shadow 300ms var(--ease);
+}
+.masthead::after{
+  content:"";
+  position:absolute; left:0; right:0; bottom:-1px; height:1px;
+  pointer-events:none;
+  background:linear-gradient(90deg,
+    transparent 0%,
+    var(--line) 12%,
+    color-mix(in srgb, var(--accent) 55%, transparent) 46%,
+    rgba(150,200,255,.55) 62%,
+    var(--line) 86%,
+    transparent 100%);
+}
+.on-paper .masthead::after{ background:var(--p-line); }
+
+html:has(.space) .masthead{
+  background:rgba(4,5,8,.74);
+}
+html:has(.space) .masthead.is-scrolled{
+  background:rgba(4,5,8,.93);
+  box-shadow:0 14px 34px -22px rgba(0,0,0,.95);
+}
+
+.wordmark .dot{
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent),
+             0 0 12px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.nav--desk{
+  padding:.25rem;
+  gap:.2rem;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:rgba(255,255,255,.025);
+}
+.nav--desk a{
+  border-radius:999px;
+  padding:.5rem 1rem;
+  min-height:40px;
+  display:inline-flex; align-items:center;
+}
+.nav--desk a[aria-current="page"]::after,
+.nav--desk .nav__key[aria-current="page"]::after{ display:none; }
+.nav--desk a[aria-current="page"],
+.nav--desk a.is-here{
+  color:var(--text);
+  background:color-mix(in srgb, var(--text) 9%, transparent);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--text) 10%, transparent);
+}
+.nav--desk .nav__key{
+  margin-left:.15rem;
+  border-radius:999px;
+  padding:.5rem 1.15rem;
+  min-height:40px;
+  box-shadow:0 0 18px -4px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+.nav--desk .nav__key[aria-current="page"]{ background:var(--accent); color:#0b0c0e; box-shadow:inset 0 0 0 2px rgba(0,0,0,.35); }
+.on-paper .nav--desk .nav__key[aria-current="page"]{ background:var(--p-text); color:var(--paper); }
+.on-paper .nav--desk{ background:transparent; border-color:var(--p-line); }
+.on-paper .nav--desk .nav__key{ box-shadow:none; }
+
+.masthead .motionbtn{ border-radius:999px; padding-inline:.85rem; }
+html:has(.space) .masthead .motionbtn{ background:rgba(4,5,8,.4); }
+
 /* ===========================================================================
    3. THE HERO
    ---------------------------------------------------------------------------
