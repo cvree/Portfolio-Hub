@@ -8,10 +8,8 @@ import { PAGES } from './pages';
 
    These are the slowest tests in the suite by a distance: each one walks a
    whole document, waits out every entrance the walk started, and then runs the
-   full rule set over it — with the atmosphere plane rendering behind all of
-   it, which on a CI machine with no GPU is software rasterisation of a
-   full-viewport shader. The default thirty seconds is not a budget these were
-   ever meant to be held to. */
+   full rule set over it. The default thirty seconds is not a budget these
+   were ever meant to be held to. */
 
 for (const p of PAGES) {
   for (const [label, width] of [['desktop', 1440], ['mobile', 390]] as const) {

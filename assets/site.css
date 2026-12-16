@@ -178,65 +178,6 @@ a{ color:inherit; }
   --ink-card:#101317;
 }
 
-/* THE ATMOSPHERE. One fixed plane, the whole viewport, every page.
-
-   The wash below is the entire design with no script: two radial gradients,
-   nothing moving, nothing to disable. When the shader is allowed to run it
-   mounts a canvas inside this element and renders over the wash — which is why
-   the shader now costs one plane instead of one section. It used to be built,
-   compiled and thrown away for a single screenful behind a single hero; it is
-   now the room the whole site is read in, and it answers to how far through
-   the document you are rather than to how far through one section.
-
-   The canvas is `position:absolute` inside a `position:fixed` parent, so it is
-   painted once at viewport size and never re-laid-out on scroll. */
-.atmos{
-  position:fixed; inset:0; z-index:0; pointer-events:none;
-  overflow:clip;
-  background:
-    radial-gradient(120vw 80vh at 82% -10%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 62%),
-    radial-gradient(90vw 70vh at -10% 8%, color-mix(in srgb, var(--cobalt) 9%, transparent), transparent 58%);
-  opacity:.85;
-  transition:background 900ms var(--ease);
-}
-/* Screen blend, and no opacity choreography at all. The plane draws light on
-   black, so under `screen` its black is exactly nothing and its light is added
-   to the wash underneath — which means the gradient is never hidden, there is
-   no frame where an un-drawn canvas covers it, and the arrival is the shader's
-   own uFade ramp rather than a transition the compositor has to be trusted
-   with. */
-.atmos__canvas{
-  position:absolute; inset:0;
-  width:100%; height:100%;
-  mix-blend-mode:screen;
-}
-/* The résumé is the one page set on paper. A plane that draws light on black
-   has nothing to say on it, so it is not asked to. */
-.on-paper .atmos__canvas{ display:none; }
-.on-paper .atmos{
-  background:
-    radial-gradient(120vw 80vh at 88% -14%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 60%),
-    radial-gradient(80vw 60vh at -8% 4%, color-mix(in srgb, var(--gold) 10%, transparent), transparent 55%);
-  opacity:.7;
-}
-.grain{
-  position:fixed; inset:-50%; z-index:0; pointer-events:none; opacity:.16;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
-  mix-blend-mode:overlay;
-}
-.on-paper .grain{ opacity:.3; mix-blend-mode:multiply; }
-/* Same plane, same shader, half the voice. The atmosphere is the thing that
-   makes this page part of the site; the document is the thing being read on
-   it, and the document wins. */
-.on-record .atmos{
-  background:
-    radial-gradient(110vw 72vh at 86% -12%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 58%),
-    radial-gradient(78vw 58vh at -8% 6%, color-mix(in srgb, var(--cobalt) 6%, transparent), transparent 52%);
-  opacity:.5;
-}
-.on-record .atmos__canvas{ opacity:.42; }
-.on-record .grain{ opacity:.1; }
-
 /* --- layout --------------------------------------------------------------- */
 
 .shell{
@@ -370,16 +311,10 @@ section + section{ border-top:1px solid var(--line); }
 
 .masthead{
   position:sticky; top:0; z-index:100;
-  background:color-mix(in srgb, var(--ink) 88%, transparent);
-  backdrop-filter:saturate(150%) blur(14px);
-  -webkit-backdrop-filter:saturate(150%) blur(14px);
+  background:var(--ink);
   border-bottom:1px solid var(--line);
 }
-.on-paper .masthead{ background:color-mix(in srgb, var(--paper) 88%, transparent); }
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .masthead{ background:var(--ink); }
-  .on-paper .masthead{ background:var(--paper); }
-}
+.on-paper .masthead{ background:var(--paper); }
 
 .masthead__in{
   display:flex; align-items:center; justify-content:space-between;
@@ -961,12 +896,6 @@ figure.shot + figure.shot{ margin-top:1.5rem; }
   transition:opacity 700ms var(--ease), transform 900ms var(--ease-snap);
 }
 
-/* Manifester — breath. Slow, even, and it never stops mid-cycle. */
-.js [data-motion="breathe"].is-in{ animation:breathe 9s var(--ease) infinite; }
-@keyframes breathe{
-  0%,100%{ transform:scale(1);      opacity:.9; }
-  50%    { transform:scale(1.018);  opacity:1;  }
-}
 
 /* OWCS — reorganisation. Rows arrive out of order and settle into it. */
 .js [data-motion="sort"] > *{ opacity:0; transform:translateY(10px); }
@@ -1003,16 +932,6 @@ figure.shot + figure.shot{ margin-top:1.5rem; }
 .js [data-motion="sequence"].is-in > *:nth-child(5){ transition-delay:360ms; }
 .js [data-motion="sequence"].is-in > *:nth-child(6){ transition-delay:450ms; }
 
-/* A hairline reading-progress bar. Purely decorative; it reports, never steers. */
-.progress{
-  position:fixed; left:0; top:0; height:2px; width:100%; z-index:120;
-  pointer-events:none; background:transparent;
-}
-.progress i{
-  display:block; height:100%; width:0; background:var(--accent);
-  transform-origin:left; transition:width 90ms linear;
-}
-
 /* --- reduced motion: the whole system goes still -------------------------- */
 
 @media (prefers-reduced-motion:reduce){
@@ -1029,7 +948,6 @@ figure.shot + figure.shot{ margin-top:1.5rem; }
   .js [data-motion="sequence"] > *{ opacity:1 !important; transform:none !important; clip-path:none !important; }
   .js [data-motion="fuse"]::after{ width:100% !important; box-shadow:none; }
   .js [data-motion="breathe"].is-in{ animation:none !important; }
-  .progress{ display:none; }
 }
 html[data-motion="off"] .js [data-rise],
 html[data-motion="off"] [data-motion]{ opacity:1 !important; transform:none !important; clip-path:none !important; animation:none !important; }
@@ -1052,13 +970,9 @@ html[data-motion="off"] [data-motion]{ opacity:1 !important; transform:none !imp
   }
   body{ overflow:visible; }
 
-  .atmos,.grain,.masthead,.foot,.skip,.progress,.no-print,.nextup,
-  .sig__field,.atmos__canvas,.sig__stage,.th__rail,.scene,.motionbtn{ display:none !important; }
-  /* A sheet of paper is narrower than 999 px, so the hero's mobile rules apply
-     to it — including the ground the identity carries when the projection is
-     behind it. There is no projection on paper and no plane behind it, so
-     there is nothing for that ground to hold back. */
-  .sig__copy::before{ display:none !important; }
+  .masthead,.foot,.skip,.no-print,.nextup,
+  .sig__glance,.th__rail,.scene,.motionbtn{ display:none !important; }
+
 
   /* No transition, no shader, no scroll timeline, and every collapsed detail
      opened — paper gets the document, in full and in order. */
@@ -1270,49 +1184,11 @@ html[data-motion="off"] ::view-transition-new(*){ animation-duration:1ms !import
 .navmob__panel .motionbtn{ width:100%; justify-content:center; margin-top:1rem; min-height:48px; }
 
 /* ===========================================================================
-   3. THE PROJECTION — the identity hero
+   3. THE HERO
    ---------------------------------------------------------------------------
-   Care. Code. Competition. One signal.
-
-   What used to stand here was a monogram assembled out of three planes with a
-   three-position control under it deciding which plane was lit. It was a
-   diagram of an idea about somebody rather than an object anybody wanted to
-   look at, and the control under it hid two thirds of its own content behind a
-   tab set whose every fact is restated, open and uncontested, in the strip
-   immediately below the hero. Both are gone, and the page lost no information
-   at all in the trade.
-
-   What stands here now is one object: the GitHub mark, projected. It is a real
-   volume rather than a picture of one —
-
-     eighteen depth slices of a single path, stacked along Z inside a
-     `preserve-3d` scene, running a hue ramp from cyan at the front to violet
-     at the back, so turning it reveals an extrusion rather than a flat sticker
-     the light of a spectral film clipped to the silhouette, whose specular
-     highlight sits wherever the pointer is
-     two chromatic ghosts, split along the tilt, in screen blend
-     a scan bar and a line raster crossing the face
-     three orbital rings, each on its own axis and its own clock
-     a projector cone, an emitter plate and a perspective floor grid under it
-
-   Three rules govern every line below, and they are the same three the rest of
-   this stylesheet answers to:
-
-     1. Nothing a visitor needs is drawn into existence by an animation. Every
-        word, action and link in this hero is at full opacity in the first
-        frame; the arrival adds meaning to type that is already readable, and
-        the object it plays over carries no fact at all.
-     2. The whole arrival is CSS. It is compositor work, it costs the main
-        thread nothing, it plays exactly once, and the first input of any kind
-        ends it. There is no loader, no gate and no "enter".
-     3. Every enhanced starting state is applied through html.js, which is set
-        by a synchronous statement in <head>. So there is no frame in which the
-        assembled object is visible before it materialises, and no frame in
-        which a control that cannot work is on screen.
-
-   The object turns with no script at all: the orbit, the rings, the scan and
-   the plate are keyframes. `assets/vendor/holo.js` adds only what a stylesheet
-   cannot know — where the pointer is, and whether somebody has taken hold.
+   The name, a short summary and two actions on the left; a static
+   at-a-glance panel on the right. Nothing here animates, nothing uses a
+   filter or a blend mode, and nothing runs after first paint.
    =========================================================================== */
 
 .sig{
@@ -1320,23 +1196,7 @@ html[data-motion="off"] ::view-transition-new(*){ animation-duration:1ms !import
   border:0;
   padding:0;
   isolation:isolate;
-  /* The projection's own glow is deliberately wider than the copy beside it.
-     This is where it gets clipped, so it can never make the document wider
-     than the screen it is on. */
   overflow-x:clip;
-}
-
-/* --- the field the projection stands in ----------------------------------- */
-
-.sig__field{
-  position:absolute;
-  inset:0;
-  overflow:clip;
-  pointer-events:none;
-  z-index:0;
-  background:
-    radial-gradient(46vw 52vh at 74% 46%, color-mix(in srgb, var(--accent) 15%, transparent), transparent 66%),
-    radial-gradient(38vw 40vh at 78% 78%, color-mix(in srgb, var(--cobalt) 12%, transparent), transparent 62%);
 }
 
 /* --- the composition ------------------------------------------------------ */
@@ -1351,10 +1211,9 @@ html[data-motion="off"] ::view-transition-new(*){ animation-duration:1ms !import
   column-gap:clamp(1.5rem, 3.4vw, 3.5rem);
   row-gap:clamp(1.75rem, 4vh, 3rem);
   padding-block:clamp(2.5rem, 7vh, 5.5rem) clamp(2rem, 5vh, 4rem);
-  min-height:min(88svh, 880px);
+  min-height:min(76svh, 760px);
 }
 .sig__copy{ grid-area:copy; min-width:0; }
-.sig__stage{ grid-area:stage; min-width:0; }
 
 /* --- the identity --------------------------------------------------------- */
 
@@ -1388,25 +1247,6 @@ html[data-motion="off"] ::view-transition-new(*){ animation-duration:1ms !import
 .sig__ln{ display:block; position:relative; overflow:hidden; }
 .sig__ln--2{ font-style:italic; color:var(--accent); }
 .sig__lnt{ display:inline-block; }
-/* THE INK EDGE. The name is opaque from the first frame; what travels is a
-   narrow bright edge *over* it. Nothing here can hide a letter, because
-   nothing here is what makes the letter visible. */
-.sig__ln::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  background:linear-gradient(100deg,
-    transparent 0%,
-    color-mix(in srgb, var(--accent) 0%, transparent) 38%,
-    color-mix(in srgb, var(--accent) 72%, transparent) 50%,
-    transparent 62%,
-    transparent 100%);
-  mix-blend-mode:screen;
-  opacity:0;
-  transform:translateX(-104%);
-}
-
 .sig__creed{
   margin-top:clamp(1rem, 2.2vh, 1.6rem);
   font-family:var(--ui);
@@ -1425,384 +1265,51 @@ html[data-motion="off"] ::view-transition-new(*){ animation-duration:1ms !import
   max-width:27em;
 }
 
-/* The four credentials, stated in the first viewport and requiring nothing of
-   the visitor. The strip immediately below the hero expands every one of
-   them — with no control to press and nothing hidden behind a tab. */
-.sig__stance{
-  margin-top:clamp(.9rem, 2vh, 1.3rem);
-  display:grid;
-  grid-template-columns:repeat(2, minmax(0, max-content));
-  gap:.3rem 1.75rem;
-  font-family:var(--ui);
-  font-size:.86rem;
-  color:var(--text);
-}
-.sig__stance li{ display:flex; align-items:baseline; gap:.55rem; }
-.sig__stance li::before{
-  content:"";
-  flex:0 0 auto;
-  width:5px; height:5px;
-  border-radius:50%;
-  background:var(--accent);
-  opacity:.75;
-}
-
-.sig__avail{
-  margin-top:clamp(1rem, 2.2vh, 1.5rem);
-  display:flex;
-  align-items:center;
-  gap:.6rem;
-  font-family:var(--mono);
-  font-size:.72rem;
-  letter-spacing:.06em;
-  line-height:1.6;
-  text-wrap:balance;
-  color:var(--text-quiet);
-}
-
 .sig__actions{ margin-top:clamp(1.2rem, 2.6vh, 1.9rem); }
 
 /* ---------------------------------------------------------------------------
-   3.0 · THE PROJECTION
+   3.0 · AT A GLANCE
    ---------------------------------------------------------------------------
-   Everything below is decorative. It carries no fact, it is `aria-hidden`, and
-   the only thing a visitor can do to it is turn it — which changes nothing on
-   the page and withholds nothing from anyone who never touches it.
+   A static panel beside the name: no image, no animation, no filter. It is
+   the cheapest thing that can stand in the first viewport and still say
+   something useful.
    --------------------------------------------------------------------------- */
 
-.sig__stage{
-  position:relative;
-  isolation:isolate;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
-
-.holo{
-  /* The five properties holo.js writes, declared here so the object has a
-     resting pose before — and without — any script at all. */
-  --rx:-4deg;
-  --ry:-16deg;
-  --spin:0deg;
-  --tilt:-.6;
-  --px:.34;
-  --py:.3;
-  --grab:0;
-
-  /* The depth of the extrusion, and the two ends of its hue ramp. */
-  --slices:18;
-  --gap:2.4px;
-  --h-front:178;
-  --h-back:288;
-  --holo-c:color-mix(in srgb, var(--accent) 45%, #5ce8ff);
-
-  position:relative;
+.sig__glance{
+  grid-area:stage;
+  min-width:0;
+  justify-self:end;
   width:100%;
-  max-width:min(100%, 620px);
-  aspect-ratio:1;
+  max-width:30rem;
+  border:1px solid var(--line);
+  border-radius:4px;
+  background:var(--ink-raised);
+  padding:clamp(1.25rem, 2.4vw, 2rem);
+}
+.glance{ display:grid; gap:0; }
+.glance__row{
   display:grid;
-  place-items:center;
-  perspective:1100px;
-  perspective-origin:50% 44%;
-  /* Turning it is a pointer affordance and nothing more; a horizontal drag
-     rotates and a vertical one scrolls the page, because a hero that eats a
-     scroll is a hero nobody gets past. */
-  touch-action:pan-y;
+  grid-template-columns:7.5rem minmax(0,1fr);
+  gap:1rem;
+  padding-block:.85rem;
+  border-top:1px solid var(--line);
 }
-@media (pointer:fine){
-  .holo{ cursor:grab; }
-  .holo.is-held{ cursor:grabbing; }
+.glance__row:first-child{ border-top:0; padding-top:0; }
+.glance__row:last-child{ padding-bottom:0; }
+.glance dt{
+  font-family:var(--mono);
+  font-size:.7rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--text-quiet);
+  padding-top:.2rem;
 }
-.holo__defs{ position:absolute; width:0; height:0; overflow:hidden; }
-
-/* --- the room it is projected into ---------------------------------------- */
-
-/* The floor: a perspective grid, faded out before it reaches the horizon so
-   it reads as a surface rather than as graph paper. */
-.holo__grid{
-  position:absolute;
-  left:-14%; right:-14%; bottom:2%;
-  height:38%;
-  background:
-    repeating-linear-gradient(to right,
-      color-mix(in srgb, var(--holo-c) 26%, transparent) 0 1px, transparent 1px 44px),
-    repeating-linear-gradient(to bottom,
-      color-mix(in srgb, var(--holo-c) 26%, transparent) 0 1px, transparent 1px 26px);
-  transform:perspective(340px) rotateX(64deg);
-  transform-origin:50% 100%;
-  -webkit-mask-image:linear-gradient(to top, #000 0%, transparent 88%);
-          mask-image:linear-gradient(to top, #000 0%, transparent 88%);
-  opacity:.4;
-  pointer-events:none;
-}
-
-/* The cone: narrow at the emitter, open at the object. */
-.holo__beam{
-  position:absolute;
-  left:50%; bottom:6%;
-  width:74%; height:70%;
-  transform:translateX(-50%);
-  background:linear-gradient(to top,
-    color-mix(in srgb, var(--holo-c) 34%, transparent),
-    color-mix(in srgb, var(--holo-c) 6%, transparent) 62%,
-    transparent 88%);
-  clip-path:polygon(43% 100%, 57% 100%, 100% 0%, 0% 0%);
-  filter:blur(12px);
-  opacity:.55;
-  pointer-events:none;
-}
-
-/* The emitter itself, breathing on its own clock. */
-.holo__plate{
-  position:absolute;
-  left:50%; bottom:5%;
-  width:34%;
-  aspect-ratio:5 / 1;
-  transform:translateX(-50%);
-  border-radius:50%;
-  background:radial-gradient(closest-side,
-    color-mix(in srgb, var(--holo-c) 80%, transparent),
-    color-mix(in srgb, var(--holo-c) 18%, transparent) 62%,
-    transparent 100%);
-  filter:blur(5px);
-  pointer-events:none;
-}
-
-/* --- the object ----------------------------------------------------------- */
-
-/* The scene the pointer tilts. holo.js eases --rx/--ry itself, so once it has
-   taken over the transition here would be a second, slower ease on top of the
-   first — which is why .is-live drops it. */
-.holo__space{
-  position:relative;
-  width:min(74%, 430px);
-  aspect-ratio:1;
-  transform-style:preserve-3d;
-  transform:rotateX(var(--rx)) rotateY(calc(var(--ry) + var(--spin)));
-  transition:transform 620ms var(--ease);
-}
-.holo.is-live .holo__space{ transition:none; }
-
-/* The idle sway, on its own element so it composes with the pointer tilt
-   instead of fighting it for the same transform.
-
-   It sways rather than orbits, and the reason is that a mark turning a full
-   circle spends a third of every revolution edge-on or backwards, which is a
-   third of the time a visitor cannot tell what they are looking at. Forty-two
-   degrees of travel is enough to read as a volume turning in a beam and never
-   enough to hide the silhouette. A drag still throws it right round — that is
-   an explicit act, and it comes back. */
-.holo__spin{
-  position:absolute;
-  inset:0;
-  transform-style:preserve-3d;
-}
-.holo__body{
-  position:absolute;
-  inset:0;
-  transform-style:preserve-3d;
-  transform:scale(calc(1 + var(--grab) * .05));
-  transition:transform 320ms var(--ease-snap);
-}
-
-/* THE EXTRUSION. Eighteen references to one path, one behind the other, on a
-   hue ramp from cyan at the face to violet at the back. Nothing here is an
-   image and nothing here is a second copy of the artwork: the silhouette is
-   provably the same shape in every slice because it is literally the same
-   <path>. */
-.holo__slice{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  transform:translateZ(calc(var(--i) * var(--gap) * -1));
-  fill:hsl(
-    calc(var(--h-front) + (var(--h-back) - var(--h-front)) * var(--i) / var(--slices))
-    calc(96% - var(--i) * 1.2%)
-    calc(62% - var(--i) * 1.9%));
-  opacity:calc(.95 - var(--i) * .035);
-}
-
-/* The film on the front face: an oil-slick spectrum with a specular highlight
-   the pointer carries across it. Clipped to the silhouette, so the mark is the
-   only thing the light lands on. */
-.holo__film{
-  position:absolute;
-  inset:0;
-  transform:translateZ(2px);
-  clip-path:url(#ghm-clip);
-  background:
-    radial-gradient(58% 52% at calc(var(--px) * 100%) calc(var(--py) * 100%),
-      rgba(255,255,255,.92), rgba(255,255,255,.06) 58%, transparent 76%),
-    conic-gradient(from calc(var(--px) * 300deg) at 46% 42%,
-      hsl(184 100% 68%),
-      hsl(216 100% 74%),
-      hsl(272 100% 76%),
-      hsl(318 100% 72%),
-      hsl(44 100% 70%),
-      hsl(158 100% 64%),
-      hsl(184 100% 68%));
-}
-
-/* CHROMATIC SPLIT. Two more copies of the same silhouette, one cyan and one
-   magenta, pulled apart along whichever way the object is currently turned —
-   so the aberration answers the tilt rather than sitting at a fixed offset
-   pretending to. */
-.holo__ghost{
-  position:absolute;
-  inset:0;
-  clip-path:url(#ghm-clip);
-  mix-blend-mode:screen;
-  opacity:.5;
-  pointer-events:none;
-}
-.holo__ghost--c{
-  background:#2ff5e2;
-  transform:translate3d(calc(var(--tilt) * -9px), 0, 3px);
-}
-.holo__ghost--m{
-  background:#ff4fd8;
-  transform:translate3d(calc(var(--tilt) * 9px), 0, 1px);
-}
-
-/* The raster, and one bright bar travelling down through it. */
-.holo__scan{
-  position:absolute;
-  inset:0;
-  transform:translateZ(4px);
-  clip-path:url(#ghm-clip);
-  background:
-    linear-gradient(to bottom, transparent 44%, rgba(206,255,255,.9) 50%, transparent 57%),
-    repeating-linear-gradient(to bottom,
-      rgba(255,255,255,.2) 0 1px, transparent 1px 4px);
-  background-size:100% 240%, 100% 100%;
-  background-position:0 -80%, 0 0;
-  background-repeat:no-repeat, repeat;
-  mix-blend-mode:screen;
-  opacity:.55;
-  pointer-events:none;
-}
-
-/* THE RINGS. Three, each on its own axis, each with one bright arc so the
-   rotation is legible rather than implied. They are children of the tilting
-   scene and not of the spinning object, so they orbit it instead of with it. */
-.holo__ring{
-  position:absolute;
-  inset:-4%;
-  transform-style:preserve-3d;
-  transform:rotateX(calc(74deg + var(--r) * 7deg)) rotateY(calc(var(--r) * 42deg));
-  pointer-events:none;
-}
-.holo__ring::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  border-radius:50%;
-  border:1px solid color-mix(in srgb, var(--holo-c) 26%, transparent);
-  border-top-color:color-mix(in srgb, var(--holo-c) 92%, transparent);
-  box-shadow:0 0 18px color-mix(in srgb, var(--holo-c) 16%, transparent);
-}
-.holo__ring:nth-child(2){ inset:4%; }
-.holo__ring:nth-child(3){ inset:-13%; }
-
-/* --- stillness ------------------------------------------------------------
-   Under a reduced-motion preference nothing on the object moves at all. It
-   keeps its resting three-quarter angle, its film, its ghosts and its rings —
-   the composition is the composition; only the movement goes. */
-@media (prefers-reduced-motion:no-preference){
-  html:not([data-motion="off"]) .holo__spin{
-    animation:holo-orbit 19s ease-in-out infinite;
-  }
-  html:not([data-motion="off"]) .holo__ring::before{
-    animation:holo-arc 17s linear infinite;
-    animation-delay:calc(var(--r) * -5.5s);
-  }
-  html:not([data-motion="off"]) .holo__scan{
-    animation:holo-scan 4.6s linear infinite;
-  }
-  html:not([data-motion="off"]) .holo__plate{
-    animation:holo-emit 3.6s ease-in-out infinite;
-  }
-  html:not([data-motion="off"]) .holo__beam{
-    animation:holo-emit 3.6s ease-in-out infinite;
-  }
-}
-/* A held object stops drifting: while somebody is turning it, the only thing
-   moving it is them. */
-.holo.is-held .holo__spin{ animation-play-state:paused; }
-
-@keyframes holo-orbit{
-  0%  { transform:rotateY(-21deg) rotateX(2.5deg); }
-  50% { transform:rotateY(21deg) rotateX(-2.5deg); }
-  100%{ transform:rotateY(-21deg) rotateX(2.5deg); }
-}
-@keyframes holo-arc{
-  from{ transform:rotateZ(0deg); }
-  to  { transform:rotateZ(360deg); }
-}
-@keyframes holo-scan{
-  from{ background-position:0 -80%, 0 0; }
-  to  { background-position:0 180%, 0 0; }
-}
-@keyframes holo-emit{
-  0%,100%{ opacity:.42; }
-  50%    { opacity:.72; }
-}
-
-/* ---------------------------------------------------------------------------
-   3.1 · THE ARRIVAL
-   ---------------------------------------------------------------------------
-   Roughly a second and a half, once, and over. Nothing below gates a word:
-   every keyframe either starts from a partial opacity that is already legible,
-   or runs on the object, which says nothing. The whole sequence is transform,
-   opacity and one background-position — compositor work, and no main-thread
-   cost at all.
-
-     0–420 ms      the floor, the cone and the emitter come up
-     180–1280 ms   the projection resolves: it arrives edge-on, small and
-                   transparent, and turns into its resting three-quarter view
-     650–1250 ms   an ink edge travels the name, line by line
-     1000–1400 ms  the credentials and the actions settle
-     by ~1500 ms   still, and waiting
-   --------------------------------------------------------------------------- */
-
-@media (prefers-reduced-motion:no-preference){
-  html.js:not([data-motion="off"]) [data-signal]:not(.is-settled) .holo__grid { animation:detent 420ms 60ms var(--ease-snap) both; }
-  html.js:not([data-motion="off"]) [data-signal]:not(.is-settled) .holo__beam { animation:holo-cast 520ms 120ms var(--ease) both; }
-  html.js:not([data-motion="off"]) [data-signal]:not(.is-settled) .holo__plate{ animation:holo-cast 520ms 60ms var(--ease) both; }
-  html.js:not([data-motion="off"]) [data-signal]:not(.is-settled) .holo__space{ animation:holo-boot 1100ms 180ms cubic-bezier(.16,1,.3,1) both; }
-  html.js:not([data-motion="off"]) [data-signal]:not(.is-settled) .sig__ln:nth-of-type(1)::after{ animation:ink 520ms 650ms var(--ease) both; }
-  html.js:not([data-motion="off"]) [data-signal]:not(.is-settled) .sig__ln:nth-of-type(2)::after{ animation:ink 520ms 800ms var(--ease) both; }
-  html.js:not([data-motion="off"]) [data-signal]:not(.is-settled) .sig__creed { animation:detent 420ms 1000ms var(--ease-snap) both; }
-  html.js:not([data-motion="off"]) [data-signal]:not(.is-settled) .sig__lede  { animation:detent 420ms 1080ms var(--ease-snap) both; }
-  html.js:not([data-motion="off"]) [data-signal]:not(.is-settled) .sig__stance{ animation:detent 420ms 1160ms var(--ease-snap) both; }
-  html.js:not([data-motion="off"]) [data-signal]:not(.is-settled) .sig__avail { animation:detent 420ms 1240ms var(--ease-snap) both; }
-  html.js:not([data-motion="off"]) [data-signal]:not(.is-settled) .sig__actions{ animation:detent 420ms 1320ms var(--ease-snap) both; }
-}
-
-/* The projection arrives the way one would: edge-on and transparent, resolving
-   into the object. A visitor who lands mid-sequence sees a hologram coming up,
-   not a blank rectangle waiting to be filled. */
-@keyframes holo-boot{
-  from{ opacity:0; transform:rotateX(16deg) rotateY(-92deg) scale(.74); }
-  55% { opacity:1; }
-  to  { opacity:1; transform:rotateX(var(--rx)) rotateY(calc(var(--ry) + var(--spin))) scale(1); }
-}
-@keyframes holo-cast{
-  from{ opacity:0; transform:translateX(-50%) scaleX(.4); }
-  to  { opacity:.55; transform:translateX(-50%) scaleX(1); }
-}
-@keyframes ink{
-  from{ opacity:0;  transform:translateX(-104%); }
-  18% { opacity:1; }
-  to  { opacity:0;  transform:translateX(104%); }
-}
-/* Anticipation, action, settle — and the settle is a mechanical detent rather
-   than a drift. It never starts from nothing: .55 is readable. */
-@keyframes detent{
-  from{ opacity:.55; transform:translateY(9px); }
-  74% { transform:translateY(-1.5px); }
-  to  { opacity:1;   transform:translateY(0); }
+.glance dd{
+  margin:0;
+  font-family:var(--ui);
+  font-size:.95rem;
+  line-height:1.45;
+  color:var(--text);
 }
 
 /* ===========================================================================
@@ -1817,19 +1324,6 @@ html[data-motion="off"] ::view-transition-new(*){ animation-duration:1ms !import
 @supports (animation-timeline: view()){
   @media (prefers-reduced-motion:no-preference){
 
-    /* Screenshots settle into frame as they enter — the same law the aperture
-       uses, applied quietly to every other piece of evidence on the site. */
-    .shotframe > img,
-    .shot > img{
-      animation:evidence-settle linear both;
-      animation-timeline:view();
-      animation-range:entry 0% entry 92%;
-    }
-    @keyframes evidence-settle{
-      from{ transform:scale(1.045) translateY(1.2%); }
-      to  { transform:none; }
-    }
-
     /* Section rules draw rather than appear. */
     .sechead .eyebrow .tick{
       animation:tick-draw linear both;
@@ -1838,16 +1332,6 @@ html[data-motion="off"] ::view-transition-new(*){ animation-duration:1ms !import
     }
     @keyframes tick-draw{ from{ transform:scaleX(.1); transform-origin:0 50%; } to{ transform:none; } }
 
-    /* The masthead firms up once you have left the first screen. */
-    .masthead{
-      animation:mast-firm linear both;
-      animation-timeline:scroll(root block);
-      animation-range:0 220px;
-    }
-    @keyframes mast-firm{
-      from{ border-bottom-color:transparent; }
-      to  { border-bottom-color:var(--line); }
-    }
   }
 }
 
@@ -2699,52 +2183,13 @@ html[data-motion="off"] ::view-transition-new(*){ animation-duration:1ms !import
 
   .sig__in{
     grid-template-columns:minmax(0,1fr);
-    grid-template-areas:"copy";
+    grid-template-areas:"copy" "stage";
     row-gap:clamp(1.5rem, 3.5vh, 2.5rem);
     padding-block:clamp(1.75rem, 4vh, 3rem) clamp(2rem, 5vh, 3.5rem);
     min-height:auto;
   }
 
-  /* Behind the name and out past the right edge of it, where the section's
-     own overflow clip cuts it. It is the field the identity is lit by, so it
-     never competes with a word — and it is still the object, at more than
-     half strength, rather than a ghost of one. */
-  .sig__stage{
-    position:absolute;
-    right:-14%;
-    left:auto;
-    top:clamp(.5rem, 3vh, 3rem);
-    width:min(80vw, 460px);
-    z-index:-1;
-    opacity:.58;
-    pointer-events:none;
-  }
-  .holo{ max-width:100%; }
-  /* No pointer to turn it with, so it never claims a press. holo.js gives it
-     the scroll instead. */
-  .holo__grid{ opacity:.28; }
-
-  /* One scrim, and only here. Everywhere else on the site the thing behind a
-     paragraph is the atmosphere, and the atmosphere is told where the words
-     are and lowers its own ceiling for them. This is the one place that is not
-     true: with no room for a column beside it the projection moves BEHIND the
-     identity, and an object with its own light in it does not answer to the
-     plane's ceiling — nor should it, because its brightness is the point of
-     it. So the copy carries a soft ground of its own instead. It is a
-     gradient, not a panel: it has no edge you can find, it costs no element,
-     and the object keeps every bit of the light it had. */
-  .sig__copy{ position:relative; z-index:1; }
-  .sig__copy::before{
-    content:"";
-    position:absolute;
-    inset:-7% -9% -5% -8%;
-    z-index:-1;
-    pointer-events:none;
-    background:radial-gradient(118% 82% at 34% 44%,
-      color-mix(in srgb, var(--ink) 84%, transparent) 0%,
-      color-mix(in srgb, var(--ink) 62%, transparent) 46%,
-      transparent 76%);
-  }
+  .sig__glance{ justify-self:stretch; max-width:none; }
 
   .sig__title{ font-size:clamp(3.1rem, 15vw, 5rem); }
   .sig__lede{ max-width:24em; font-size:1rem; }
@@ -2810,7 +2255,7 @@ html[data-motion="off"] ::view-transition-new(*){ animation-duration:1ms !import
   .fold__leaf--a,.fold__leaf--b{ transform-origin:center top; }
   .scene--accumulate .scene__stack{ grid-template-columns:minmax(0,1fr); }
   .scene--accumulate .scene__shot--tall{ max-height:46vh; justify-self:center; }
-  .sig__stage{ width:min(70vw, 340px); opacity:.34; }
+  .glance__row{ grid-template-columns:minmax(0,1fr); gap:.2rem; }
   .tube{ grid-template-columns:auto auto 1fr; gap:.55rem; }
   .tube__a{ grid-column:3; font-size:.58rem; }
   .tube__l{ font-size:.78rem; }
@@ -2867,11 +2312,6 @@ html[data-motion="off"] ::view-transition-new(*){ animation-duration:1ms !import
    =========================================================================== */
 
 @media (prefers-reduced-motion:reduce){
-  .atmos__canvas{ display:none !important; }
-  /* The object holds its resting three-quarter angle with every layer on it.
-     What goes is the movement, not the composition. */
-  .holo__spin,.holo__ring::before,.holo__scan,.holo__plate,.holo__beam{ animation:none !important; }
-  .holo__space{ transition:none !important; }
   .th__spinef{ transition:none; }
 
   /* The case studies keep their own compositions; only the movement goes. */
@@ -2892,13 +2332,6 @@ html[data-motion="off"] ::view-transition-new(*){ animation-duration:1ms !import
   [data-physics="grow"] .chapter::before{ height:100%; }
 }
 
-html[data-motion="off"] .atmos__canvas{ display:none !important; }
-html[data-motion="off"] .holo__spin,
-html[data-motion="off"] .holo__ring::before,
-html[data-motion="off"] .holo__scan,
-html[data-motion="off"] .holo__plate,
-html[data-motion="off"] .holo__beam{ animation:none !important; }
-html[data-motion="off"] .holo__space{ transition:none !important; }
 html[data-motion="off"] [data-motion],
 html[data-motion="off"] [data-motion] > *{ opacity:1 !important; transform:none !important; clip-path:none !important; animation:none !important; }
 html[data-motion="off"] .shotframe > img,
@@ -2908,15 +2341,6 @@ html[data-motion="off"] [data-physics] .chapter::before,
 html[data-motion="off"] .masthead,
 html[data-motion="off"] .sechead .eyebrow .tick{ animation:none !important; }
 html[data-motion="off"] [data-physics="grow"] .chapter::before{ height:100%; }
-html[data-motion="off"] .progress{ display:none; }
-
-/* With no script the projection still stands, still orbits, still scans and
-   still catches the light — every one of those is a keyframe — and every scene
-   below is its composed final frame. Nothing here is a fallback; it is the
-   same design with one fewer layer on it. What a script would have added is
-   the pointer, and a hero nobody can reach with a pointer is not a hero
-   missing anything a visitor needed. */
-
 
 /* ===========================================================================
    THE CARD — the contact page, as the thing you would be handed
@@ -3444,93 +2868,6 @@ html[data-motion="off"] .vc__turnicon{ transition:none; }
 @keyframes acquire-trail{ from{ opacity:0; } 30%{ opacity:.06; } to{ opacity:.34; } }
 
 /* ---------------------------------------------------------------------------
-   9.1 · THE SPINE — the same trace, reporting the scroll, on all eleven pages
-   ---------------------------------------------------------------------------
-   The reading-progress bar was a 2 px rectangle. It is now the site's own
-   signal, drawn as you read it: one continuous ECG across the top of every
-   document, complete exactly when the document is. It still only ever
-   reports — it never steers, and it is never in the way.
-   --------------------------------------------------------------------------- */
-
-.progress{
-  position:fixed; left:0; top:0; height:22px; width:100%; z-index:120;
-  pointer-events:none; background:transparent;
-  overflow:hidden;
-}
-.progress svg{ display:block; width:100%; height:100%; }
-.progress svg path{ fill:none; stroke-linecap:round; stroke-linejoin:round; }
-
-/* The whole trace, dim: what the document is. */
-.progress__ghost{ position:absolute; inset:0; }
-.progress__ghost path{ stroke:var(--text); opacity:.08; stroke-width:1; }
-
-/* The same trace, bright, clipped to how far you have read. A dash pattern
-   would have been the obvious way to do this and it is the wrong one: with
-   vector-effect:non-scaling-stroke the pattern resolves in screen space, not
-   in the stretched viewBox, so the numbers never line up. A clip does not
-   care what the coordinate system is doing. */
-.progress__fill{
-  position:absolute; inset:0; display:block;
-  clip-path:inset(0 calc(100% - var(--read, 0%)) 0 0);
-  transition:clip-path 140ms linear;
-}
-.progress__fill path{
-  stroke:var(--accent); stroke-width:1.7;
-  filter:drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 65%, transparent));
-}
-@media (max-width:640px){ .progress{ height:16px; } }
-
-/* THE TRACE ANSWERS EFFORT.
-   ---------------------------------------------------------------------------
-   A heart rate rises with exertion and settles when the exertion stops, and
-   that is the one signal every visitor can already read without being taught.
-   So --pulse is scroll velocity, written onto <html> by the pulse layer and
-   decaying back to nothing within about a second: scroll hard and the trace
-   gains amplitude and light, stop and it comes back down to a resting rhythm.
-
-   It is a transform and a filter on two paths. No layout, no reflow, and the
-   loop that feeds it stops running the moment everything is at rest. */
-.progress svg path{
-  transform-box:fill-box;
-  transform-origin:center;
-  transform:scaleY(calc(1 + var(--pulse, 0) * .62));
-}
-.progress__fill path{
-  filter:drop-shadow(0 0 calc(6px + var(--pulse, 0) * 10px)
-    color-mix(in srgb, var(--accent) calc(65% + var(--pulse, 0) * 30%), transparent));
-}
-.progress__ghost path{ opacity:calc(.08 + var(--pulse, 0) * .06); }
-
-/* ONE BEAT, ON A REAL ACTIVATION.
-   Pressing something that does something sends a single QRS down the trace.
-   Never on a scroll, never on a hover, and never on load. */
-html.is-beat .progress__fill path{
-  animation:one-beat 720ms cubic-bezier(.2,.7,.3,1) 1;
-}
-@keyframes one-beat{
-  0%   { stroke-width:1.7; }
-  16%  { stroke-width:3.1; }
-  100% { stroke-width:1.7; }
-}
-html.is-beat .progress::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(90deg,
-    transparent,
-    color-mix(in srgb, var(--accent) 55%, transparent),
-    transparent);
-  width:22%;
-  animation:beat-travel 720ms cubic-bezier(.3,0,.4,1) 1;
-  pointer-events:none;
-}
-@keyframes beat-travel{
-  from{ transform:translateX(-30%); opacity:0; }
-  20% { opacity:.85; }
-  to  { transform:translateX(460%); opacity:0; }
-}
-
-/* ---------------------------------------------------------------------------
    9.2 · THE CUT — every navigation is the aperture blinking
    ---------------------------------------------------------------------------
    Eleven pages, one film. The outgoing document closes to a slit and the
@@ -3571,7 +2908,6 @@ html.is-beat .progress::after{
   .rail__sweep{ stroke-dasharray:none !important; stroke-dashoffset:0 !important; opacity:.72 !important; }
   .rail__head{ display:none !important; }
   .rail__path{ opacity:.5 !important; }
-  .progress__fill{ transition:none !important; }
   ::view-transition-old(root),::view-transition-new(root){ animation:none !important; }
 }
 html[data-motion="off"] .rail__sweep,
@@ -3588,9 +2924,6 @@ html[data-motion="off"] .rail__path{ opacity:.5 !important; }
    had to draw. */
 html:not(.js) .rail__head{ display:none; }
 
-@media print{
-  .progress{ display:none !important; }
-}
 
 
 /* ===========================================================================
@@ -3767,30 +3100,12 @@ html:not(.js) .rail__head{ display:none; }
 /* --- motion, only where it is wanted ----------------------------------------- */
 
 @media (prefers-reduced-motion:no-preference){
-  html:not([data-motion="off"]) .tape__track{ animation:tape-crawl 26s linear infinite; }
-  html:not([data-motion="off"]) .tape--b .tape__track{ animation-duration:34s; animation-direction:reverse; }
-  /* hovering a tile makes the crew work faster */
-  html:not([data-motion="off"]) .tile:hover .tape__track{ animation-duration:9s; }
-  html:not([data-motion="off"]) .tile:hover .tape--b .tape__track{ animation-duration:12s; }
-
-  /* the monitor sweeps the waiting trace, once every few seconds */
-  html:not([data-motion="off"]) .soon__blip{
-    stroke-dasharray:180 1000; stroke-dashoffset:180;
-    animation:soon-sweep 3.6s cubic-bezier(.45,0,.55,1) infinite;
-  }
-  html:not([data-motion="off"]) .tile--soon:nth-child(odd) .soon__blip{ animation-delay:-1.4s; }
-
   /* the stamp lands once, when the shelf arrives */
   .js:not([data-motion="off"]) [data-motion="sort"].is-in .soon__stamp{
     animation:stamp-thunk 620ms cubic-bezier(.2,1.6,.4,1) both;
     animation-delay:calc(var(--i, 0) * 40ms + 500ms);
   }
   .js:not([data-motion="off"]) [data-motion="sort"].is-in .tile--soon .soon__stamp{ animation-delay:calc((var(--i, 0) - 11) * 140ms + 700ms); }
-}
-@keyframes tape-crawl{ to{ transform:translateX(-50%); } }
-@keyframes soon-sweep{
-  0%{ stroke-dashoffset:180; }
-  100%{ stroke-dashoffset:-1000; }
 }
 @keyframes stamp-thunk{
   0%{ opacity:0; transform:rotate(-16deg) scale(1.9); }

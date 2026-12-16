@@ -33,9 +33,6 @@ jobs:
       - name: The committed pages must match templates/ + pages/
         run: python3 tools/build_pages.py --check
 
-      - name: The committed vendor bundles must match assets/src/
-        run: node tools/build_vendor.mjs --check
-
       - name: The generated HTML must be structurally valid
         run: npx html-validate "*.html"
 
@@ -44,7 +41,7 @@ jobs:
           set -euo pipefail
           # A CDN in the critical path is the one thing this site is built to
           # avoid, so it fails the build rather than the visitor.
-          if grep -RInE '(src|href)="https?://' *.html assets/*.css assets/*.js assets/vendor/*.js \
+          if grep -RInE '(src|href)="https?://' *.html assets/*.css assets/*.js \
              | grep -vE 'rel="canonical"|og:url|linkedin\.com|github\.com|cvree\.github\.io|schema\.org|w3\.org|mailto:'; then
             echo "a remote runtime dependency reached the site"; exit 1
           fi

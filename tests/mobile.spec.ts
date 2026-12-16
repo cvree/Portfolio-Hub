@@ -48,8 +48,7 @@ test('the whole project card is one tap target', async ({ page }) => {
   await card.click({ position: { x: box.width / 2, y: box.height - 24 } });
   /* Generous, because what this test is about is the hit area and nothing
      else. How fast the navigation completes is transitions.spec.ts's
-     assertion, and on a CI machine software-rasterising the atmosphere plane
-     in every one of a dozen parallel workers it is not five seconds. */
+     assertion, and on a busy CI machine it is not always five seconds. */
   await expect(page).toHaveURL(/spellbomb\.html$/, { timeout: 45000 });
 });
 
@@ -62,12 +61,4 @@ test('landscape keeps the menu reachable and the page within its width', async (
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth
   );
   expect(over).toBeLessThanOrEqual(0);
-});
-
-test('turning the system preference on mid-visit stops the renderer', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('index.html', { waitUntil: 'load' });
-  await expect.poll(() => page.locator('canvas').count(), { timeout: 12000 }).toBe(1);
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect.poll(() => page.locator('canvas').count(), { timeout: 6000 }).toBe(0);
 });

@@ -26,7 +26,7 @@ test.describe('the printed résumé', () => {
     await page.emulateMedia({ media: 'print' });
     /* The journey's spine, its nodes and its key are how a screen shows an
        order; a page shows the same order by being a page. None of them print. */
-    for (const sel of ['.masthead', '.foot', '.atmos', '.grain', '.progress', '.no-print', '[data-motion-toggle]',
+    for (const sel of ['.masthead', '.foot', '.no-print', '[data-motion-toggle]',
                        '.jour__node', '.jour-key']) {
       const n = await page.locator(`${sel}:visible`).count();
       expect(n, sel).toBe(0);

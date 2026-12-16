@@ -4,32 +4,11 @@ import sharp from 'sharp';
 /* ---------------------------------------------------------------------------
    THE LEGIBILITY FLOOR
    ---------------------------------------------------------------------------
-   Every other contrast check on this site could be done against the tokens:
-   #9d9a90 on #0b0c0e is 6.9:1 and there is nothing to argue about. That stopped
-   being the truth the day a WebGL plane was mounted behind every page. What a
-   visitor reads over is not --ink any more — it is the composite of the ink,
-   the gradient wash, the shader, the grain and the plane's own opacity, and the
-   only honest way to know what that adds up to is to render it and look at the
-   pixels.
-
-   So this suite does exactly that:
-
-     1. load the page and wait until the plane has actually drawn frames
-     2. find the real line boxes of real text with a Range, not the elements —
-        a block is as wide as its container however narrow its ink is
-     3. make the glyphs transparent and hide the decorative marks inside them,
-        so what is left in those boxes is precisely the backdrop
-     4. screenshot, decode, and compute WCAG contrast between the text's own
-        computed colour and the brightest thing behind it
-
-   The floor is the real one: 4.5:1 for body copy, 3:1 for large text, using
-   WCAG's own definition of large. The measurement is the 98th percentile of the
-   backdrop rather than the single brightest pixel, because the plane dithers
-   deliberately and the grain overlay is noise by construction — one speckle a
-   glyph's width from anything is not what makes a paragraph hard to read.
-
-   If this fails, the atmosphere got louder. Turn it down; do not turn this
-   number down.
+   Renders each page, finds the real line boxes of real text with a Range,
+   makes the glyphs transparent so what is left in those boxes is the
+   backdrop, and computes WCAG contrast between the text's computed colour
+   and the brightest thing behind it (98th percentile). The floor is 4.5:1 for
+   body copy and 3:1 for large text.
    --------------------------------------------------------------------------- */
 
 /* The classes the copy on this site is actually set in. */
@@ -141,19 +120,9 @@ async function worstContrast(page: import('@playwright/test').Page, selector: st
   return worst;
 }
 
-/* The plane arrives on its own fade ramp and its mask eases toward the text, so
-   a measurement taken the instant it mounts is a measurement of a plane that is
-   not finished arriving. These are the two settling waits, and they are the
-   reason this file is slower than the rest of the suite. */
-const ARRIVE = 2600;
-const SETTLE = 2000;
-
-async function planeIsLive(page: import('@playwright/test').Page) {
-  return page
-    .waitForSelector('.atmos__canvas', { timeout: 10000 })
-    .then(() => true)
-    .catch(() => false);
-}
+/* Settling waits for fonts and the scroll position. */
+const ARRIVE = 400;
+const SETTLE = 300;
 
 /* One teal-accented page, one gold, one lime — the three the accent levelling
    has to hold together — plus the home page's hero, which is the one place on
@@ -173,14 +142,11 @@ const VIEWPORTS: Array<[string, number, number]> = [
 
 for (const [url, what] of PAGES) {
   for (const [size, width, height] of VIEWPORTS) {
-    test(`text clears its contrast floor over the live atmosphere — ${what}, ${size}`, async ({ page }) => {
+    test(`text clears its contrast floor over its rendered backdrop — ${what}, ${size}`, async ({ page }) => {
       test.slow();
       await page.setViewportSize({ width, height });
       await page.goto(url, { waitUntil: 'load' });
 
-      /* No shader, nothing to prove: this suite exists to police the plane, and
-         a browser that never got one is already covered by every other test. */
-      test.skip(!(await planeIsLive(page)), 'no WebGL plane in this browser');
       await page.waitForTimeout(ARRIVE);
 
       let measured = 0;
@@ -209,42 +175,3 @@ for (const [url, what] of PAGES) {
     });
   }
 }
-
-test('the plane opens back up where there is nothing to read', async ({ page }) => {
-  test.slow();
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('index.html', { waitUntil: 'load' });
-  test.skip(!(await planeIsLive(page)), 'no WebGL plane in this browser');
-  await page.waitForTimeout(ARRIVE + SETTLE);
-
-  /* The hero's words are a column down the left and the projection stands in
-     the empty half. If the mask were one rectangle around all the text on
-     screen it would cover both, so this is the assertion that keeps the mask
-     honest: the right of the hero has to be measurably brighter than the left.
-     Sampled from the plane alone, with everything the page draws over it — the
-     copy and the projection both — taken out of the frame. */
-  const strip = await page.evaluate(() => {
-    document.querySelectorAll('.sig__copy, .sig__stage, .grain').forEach((el) => {
-      (el as HTMLElement).style.visibility = 'hidden';
-    });
-    return document.querySelector('.sig')!.getBoundingClientRect().height;
-  });
-  await page.waitForTimeout(120);
-
-  const shot = await page.screenshot({ type: 'png', clip: { x: 0, y: 160, width: 1440, height: Math.min(400, strip - 200) } });
-  const { data, info } = await sharp(shot).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-
-  let left = 0;
-  let right = 0;
-  let n = 0;
-  for (let y = 0; y < info.height; y++) {
-    for (let x = 0; x < 420; x++) {
-      const a = (y * info.width + x) * info.channels;
-      const b = (y * info.width + (info.width - 1 - x)) * info.channels;
-      left += luminance(data[a], data[a + 1], data[a + 2]);
-      right += luminance(data[b], data[b + 1], data[b + 2]);
-      n++;
-    }
-  }
-  expect(right / n).toBeGreaterThan((left / n) * 1.3);
-});
