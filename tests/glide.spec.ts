@@ -152,7 +152,7 @@ test('the shelf narrows with four toggle buttons and says what it did', async ({
   await expect(bar.getByRole('button', { name: /In progress/ })).toHaveAttribute('aria-pressed', 'true');
   await expect(all).toHaveAttribute('aria-pressed', 'false');
 
-  await bar.getByRole('button', { name: /Updates soon/ }).click();
+  await bar.getByRole('button', { name: /Planned/ }).click();
   await expect(page.locator('.tiles .tile:visible')).toHaveCount(4);
 
   await bar.getByRole('button', { name: /Live/ }).click();

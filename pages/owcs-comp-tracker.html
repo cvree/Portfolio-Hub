@@ -1,14 +1,14 @@
 <!--meta
 path: owcs-comp-tracker.html
 title: StatSparrOW — Connor Eppolito
-ogtitle: StatSparrOW — what is winning in pro Overwatch
+ogtitle: StatSparrOW — pro Overwatch statistics
 nav: work
 surface: ink
 physics: sort
 accent: owcs
 ogtype: article
 image: assets/projects/owcs/hero-statsparrow-meta.webp
-desc: StatSparrOW is a public stats site for the Overwatch Champions Series — S tier, comps, bans, matches and player POVs, kept current by scheduled jobs — built on a $0, no-build pipeline that turns an esports broadcast VOD into an auditable hero-composition timeline — computational HUD calibration, template-matched detection that returns UNKNOWN rather than guessing, a temporal swap model, and a human review gate where every read sits beside the frame it came from.
+desc: StatSparrOW (formerly OWCS Comp Tracker) is a public stats site for the Overwatch Champions Series: S tier heroes, over 1,800 tracked five-hero comps, bans, matches and player POVs, kept current by scheduled jobs and a computer-vision pipeline that reads hero picks from tournament broadcasts.
 -->
 
 <section class="case-hero" aria-labelledby="page-h">
@@ -18,14 +18,14 @@ desc: StatSparrOW is a public stats site for the Overwatch Champions Series — 
       <span class="chip">Esports analytics</span>
       <span class="chip">v1.0.1</span>
       <span class="chip">Python · OpenCV · SQLite · JS</span>
-      <span class="chip">131 test modules</span>
+      <span class="chip">1,800+ comps tracked</span>
     </p>
 
     <h1 class="h1" id="page-h" data-vt="title-owcs" data-rise style="--d:60ms">StatSparrOW</h1>
-    <p class="case-hero__sub" data-rise style="--d:110ms">What is winning in pro Overwatch, this week.</p>
+    <p class="case-hero__sub" data-rise style="--d:110ms">Pro Overwatch statistics, updated daily.</p>
 
     <p class="case-hero__lede" data-rise style="--d:160ms">
-      A free stats site for pro Overwatch. Pick a time range and region to see which heroes are S tier, which comps win on each map, what gets banned, and which pro POVs to watch. It updates itself every day.
+      A free stats site for the Overwatch Champions Series. Pick a time range and region to see which heroes are S tier, which comps win on each map, what gets banned, and which pro POVs to watch. Data updates daily.
     </p>
     <p class="quiet small mt-2" data-rise style="--d:180ms;max-width:36em">
       Formerly <b>OWCS Comp Tracker</b>.
@@ -110,14 +110,14 @@ desc: StatSparrOW is a public stats site for the Overwatch Champions Series — 
             Five sections for fans: <b>Meta, Comps, Heroes, Matches and Teams</b>. Every page shares one time range and region filter. You get the S tier by role, most-banned heroes, the best comp on each map, upsets, a season schedule with brackets, and a feed of pro POVs.
           </p>
           <p>
-            Behind it, a computer-vision pipeline reads hero picks straight off tournament broadcasts, and a community spreadsheet supplies the full season history: 2,380 maps across 652 matches.
+            Behind it, a computer-vision pipeline reads hero picks straight off tournament broadcasts, and a community spreadsheet supplies the full season history. The comp book tracks over 1,800 distinct five-hero comps, each with its record, tier, matchups and bans.
           </p>
           <dl class="facts" data-motion="sort">
             <div><dt>Detection</dt><dd>Python and OpenCV</dd></div>
             <div><dt>Store</dt><dd>SQLite</dd></div>
             <div><dt>Site</dt><dd>Static HTML/CSS/JS, no build step</dd></div>
             <div><dt>Kept current by</dt><dd>11 scheduled GitHub Actions jobs</dd></div>
-            <div><dt>Hosting cost</dt><dd>$0 — GitHub Pages</dd></div>
+            <div><dt>Hosting</dt><dd>GitHub Pages</dd></div>
             <div><dt>Version</dt><dd>1.0.1</dd></div>
           </dl>
         </div>
@@ -133,7 +133,7 @@ desc: StatSparrOW is a public stats site for the Overwatch Champions Series — 
       </article>
 
       <article class="chapter" data-rise>
-        <div class="chapter__label"><span class="n">03</span><h2>The best part</h2></div>
+        <div class="chapter__label"><span class="n">03</span><h2>Key feature</h2></div>
         <div class="chapter__body prose">
           <p>
             <strong>The swap review.</strong> When a hero portrait changes on the broadcast, it might be a real swap, or just a death, a replay or an ultimate. The pipeline treats each change as a guess and shows its verdict next to the evidence, including the guesses it threw out.
@@ -167,19 +167,20 @@ desc: StatSparrOW is a public stats site for the Overwatch Champions Series — 
         <div class="chapter__label"><span class="n">04</span><h2>What it does</h2></div>
         <div class="chapter__body prose">
           <ul class="bullets">
+            <li><b>A comp book</b> of every five-hero comp on record, with win–loss, tier and matchups.</li>
             <li><b>One time range and region</b> drive every section, from 24 hours to custom dates.</li>
             <li><b>A schedule</b> in your own time zone, with brackets and calendar export.</li>
             <li><b>Ranked hero rates</b> from Blizzard, kept apart from pro data.</li>
             <li><b>Daily updates</b> for pro POVs, ranked rates and the community spreadsheet.</li>
             <li><b>Hero detection</b> that answers &ldquo;unknown&rdquo; rather than guess.</li>
-            <li><b>A Windows app</b> and 131 test modules.</li>
+            <li><b>A Windows desktop app.</b></li>
           </ul>
         </div>
       </article>
 
 
       <article class="chapter" data-rise>
-        <div class="chapter__label"><span class="n">05</span><h2>How it grew</h2></div>
+        <div class="chapter__label"><span class="n">05</span><h2>Development</h2></div>
         <div class="chapter__body">
           <div class="iterations">
             <div class="iteration"><p class="when">First</p><p class="what"><b>A hand-set crop box</b> that broke on the next broadcast.</p></div>
@@ -193,7 +194,7 @@ desc: StatSparrOW is a public stats site for the Overwatch Champions Series — 
       </article>
 
       <article class="chapter" data-rise>
-        <div class="chapter__label"><span class="n">06</span><h2>What comes next</h2></div>
+        <div class="chapter__label"><span class="n">06</span><h2>Roadmap</h2></div>
         <div class="chapter__body prose">
           <ul class="bullets">
             <li><b>More broadcasts read by the pipeline</b>, to cover more heroes.</li>
@@ -204,7 +205,7 @@ desc: StatSparrOW is a public stats site for the Overwatch Champions Series — 
       </article>
 
       <article class="chapter" data-rise>
-        <div class="chapter__label"><span class="n">07</span><h2>Where to find it</h2></div>
+        <div class="chapter__label"><span class="n">07</span><h2>Try it</h2></div>
         <div class="chapter__body prose">
           <p>
             Start on <i>Meta</i> for what is winning this week, then open any hero.
