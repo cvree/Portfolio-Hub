@@ -149,17 +149,42 @@ test.describe('the space background and the card', () => {
     await expect(earth).toHaveCount(1);
     expect(await earth.evaluate((e: HTMLImageElement) => e.complete && e.naturalWidth > 0)).toBe(true);
     const before = await earth.evaluate((e) => getComputedStyle(e).transform);
-    await page.mouse.wheel(0, 1600);
+    /* scrollTo rather than a wheel: WebKit's driver does not always route a
+       synthetic wheel over the sticky masthead to the document. */
+    await page.evaluate(() => window.scrollTo(0, 1600));
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(1000);
     await expect.poll(() => earth.evaluate((e) => getComputedStyle(e).transform)).not.toBe(before);
     const dim = await page.locator('[data-space-dim]').evaluate((e) => Number(getComputedStyle(e).opacity));
     expect(dim).toBeGreaterThan(0.5);
+  });
+
+  test('the photograph stays a size a GPU can hold, and its scale never changes on scroll', async ({ browser }) => {
+    /* A 5600 px photograph re-rastered at a new scale every frame tore the
+       page on large high-density screens. */
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
+    const page = await ctx.newPage();
+    await page.goto('index.html', { waitUntil: 'load' });
+    const earth = page.locator('[data-space-earth]');
+    expect(await earth.evaluate((e: HTMLImageElement) => e.naturalWidth)).toBeLessThanOrEqual(3200);
+    const scale = () => earth.evaluate((e) => {
+      const m = new DOMMatrix(getComputedStyle(e).transform);
+      return Math.hypot(m.a, m.b).toFixed(3);
+    });
+    const first = await scale();
+    for (const y of [600, 2400, 9000]) {
+      await page.evaluate((v) => window.scrollTo(0, v), y);
+      await page.waitForTimeout(150);
+      expect(await scale()).toBe(first);
+    }
+    await ctx.close();
   });
 
   test('with reduced motion the Earth holds still but the veil still darkens', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('index.html', { waitUntil: 'load' });
-    await page.mouse.wheel(0, 1600);
+    await page.evaluate(() => window.scrollTo(0, 1600));
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(1000);
     await page.waitForTimeout(600);
     expect(await page.locator('[data-space-earth]').evaluate((e) => getComputedStyle(e).transform)).toBe('none');
     const dim = await page.locator('[data-space-dim]').evaluate((e) => Number(getComputedStyle(e).opacity));

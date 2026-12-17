@@ -645,7 +645,7 @@
     function measure() {
       vh = window.innerHeight;
       /* How far the photograph can rise before its lower edge would show. */
-      room = Math.max(0, Math.min(0.4 * vh, earth.offsetTop + earth.offsetHeight - box.clientHeight - 4));
+      room = Math.max(0, Math.min(0.4 * vh, earth.offsetTop + earth.offsetHeight - box.clientHeight - 0.06 * vh));
       span = Math.max(1, document.documentElement.scrollHeight - vh);
     }
 
@@ -661,11 +661,14 @@
         return;
       }
       /* The Earth rises and turns a few degrees across the whole page, as it
-         would under a station moving along its orbit. */
+         would under a station moving along its orbit. The scale is fixed: a
+         scale that changes every frame makes the browser re-raster the whole
+         photograph, which on large screens exhausted GPU memory and tore the
+         page while scrolling. */
       var rise = (0.5 * Math.min(1, y / vh) + 0.5 * p) * room;
       earth.style.transform =
         "translate3d(0," + (-rise).toFixed(1) + "px,0) rotate(" +
-        (-(0.4 * Math.min(1, y / vh) + 0.6 * p) * 7).toFixed(2) + "deg) scale(" + (1 + p * 0.16).toFixed(3) + ")";
+        (-(0.4 * Math.min(1, y / vh) + 0.6 * p) * 3).toFixed(2) + "deg) scale(1.07)";
       /* The card floats a little ahead of the page while the hero is on screen. */
       if (card) card.style.translate = y < vh * 1.2 ? "0 " + (-y * 0.1).toFixed(1) + "px" : "";
     }
